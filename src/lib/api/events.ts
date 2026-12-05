@@ -17,6 +17,7 @@ export type TaskItem = {
 };
 
 const terryTasksByYear: Record<string, string[]> = {
+  ioi2027: ["taxi", "passeggiata", "gossip", "consegne"],
   ioi2026: ["spegnitutto", "abbassatutto", "investitutto", "espanditutto"],
   ioi2025: ["cioccolato", "calcolatrice", "superluigi", "guadagni"],
   ioi2024: ["rettangolo", "newlines", "muro", "quadrante"],
