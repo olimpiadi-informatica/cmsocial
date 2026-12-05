@@ -1,7 +1,7 @@
 import {
   bigint,
   boolean,
-  customType,
+  cidr,
   doublePrecision,
   integer,
   interval,
@@ -12,12 +12,6 @@ import {
   timestamp,
   varchar,
 } from "drizzle-orm/pg-core";
-
-const cidrArray = customType<{ data: string[] }>({
-  dataType() {
-    return "cidr[]";
-  },
-});
 
 export const compilationOutcome = pgEnum("compilation_outcome", ["ok", "fail"]);
 export const evaluationOutcome = pgEnum("evaluation_outcome", ["ok"]);
@@ -132,7 +126,7 @@ export const managers = pgTable("managers", {
 
 export const participations = pgTable("participations", {
   id: serial().primaryKey(),
-  ip: cidrArray("ip"),
+  ip: cidr("ip").array(),
   startingTime: timestamp("starting_time"),
   delayTime: interval("delay_time").default("00:00:00").notNull(),
   extraTime: interval("extra_time").default("00:00:00").notNull(),

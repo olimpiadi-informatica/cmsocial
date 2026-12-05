@@ -98,8 +98,17 @@ export async function saveFile(content: Buffer, description: string): Promise<st
   const digest = createHash("sha1").update(content).digest("hex");
 
   await cmsDb.transaction(async (tx) => {
-    const res = await tx.execute(sql`SELECT digest FROM fsobjects WHERE digest = ${digest}`);
-    if (res.rows.length > 0) {
+    // Claim the digest before creating the large object. Inserting first (and
+    // relying on the primary key) makes deduplication atomic: a SELECT
+    // followed by INSERT would let concurrent uploads of the same file both
+    // pass the check, and the loser would fail on the unique constraint.
+    const inserted = await tx.execute(sql`
+      INSERT INTO fsobjects (digest, loid, description)
+      VALUES (${digest}, 0, ${description})
+      ON CONFLICT (digest) DO NOTHING
+      RETURNING digest
+    `);
+    if (inserted.rows.length === 0) {
       return digest;
     }
 
@@ -107,9 +116,7 @@ export async function saveFile(content: Buffer, description: string): Promise<st
     const oid = resOid.rows[0].oid;
 
     await tx.execute(sql`SELECT lo_put(${oid}, 0, ${content})`);
-    await tx.execute(
-      sql`INSERT INTO fsobjects (digest, loid, description) VALUES (${digest}, ${oid}, ${description})`,
-    );
+    await tx.execute(sql`UPDATE fsobjects SET loid = ${oid} WHERE digest = ${digest}`);
   });
 
   return digest;

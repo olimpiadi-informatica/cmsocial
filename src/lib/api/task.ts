@@ -137,10 +137,7 @@ export const getTaskLanguages = cache(async (name: string): Promise<Record<strin
     .from(contests)
     .where(eq(contests.id, Number(process.env.CMS_CONTEST_ID)));
   const rawLanguages = task?.allowedLanguages ?? contest.languages;
-  const languages: [string, Language][] = rawLanguages.map((lang) => [
-    lang,
-    languageByName(lang)!,
-  ]);
+  const languages: [string, Language][] = rawLanguages.map((lang) => [lang, languageByName(lang)!]);
 
   const graders = await cmsDb
     .select({ filename: managers.filename })

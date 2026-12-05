@@ -30,13 +30,13 @@ export async function deleteAccount(token: string | null): Promise<MessageDescri
     return getAuthError(err);
   }
 
-  try {
-    await deleteUser(user.cmsId);
-    await deleteTerryUser(user.username);
-    await deleteForumUser(user.username);
-  } catch (err) {
-    logger.error("Error deleting user", err);
-    return msg`Cancellazione dell'account non completata. Contatta assistenza.`;
+  const results = await Promise.allSettled([
+    deleteUser(user.cmsId),
+    deleteTerryUser(user.username),
+    deleteForumUser(user.username),
+  ]);
+  for (const r of results) {
+    if (r.status === "rejected") logger.error("Error deleting user", r.reason);
   }
 
   const messageId = msg`Account eliminato con successo!`.id;

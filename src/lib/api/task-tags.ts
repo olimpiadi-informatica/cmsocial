@@ -47,11 +47,16 @@ export async function addTaskTag(
   const canAdd = await hasPermission("tag", "add");
   if (!canAdd) return msg`Non sei autorizzato`;
 
-  await cmsDb.insert(taskTags).values({
-    taskId: sql`(SELECT ${tasks.id} FROM ${tasks} WHERE ${eq(tasks.name, taskName)})`,
-    tagId: sql`(SELECT ${tags.id} FROM ${tags} WHERE ${eq(tags.name, tagName)})`,
-    addedBy: userId,
-  });
+  // The primary key is (task_id, tag_id): adding an existing tag is a
+  // duplicate, so make the operation idempotent instead of failing.
+  await cmsDb
+    .insert(taskTags)
+    .values({
+      taskId: sql`(SELECT ${tasks.id} FROM ${tasks} WHERE ${eq(tasks.name, taskName)})`,
+      tagId: sql`(SELECT ${tags.id} FROM ${tags} WHERE ${eq(tags.name, tagName)})`,
+      addedBy: userId,
+    })
+    .onConflictDoNothing();
 }
 
 export async function removeTaskTag(

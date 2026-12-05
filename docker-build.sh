@@ -28,7 +28,7 @@ build() {
 
     echo "Building image $image"
     pushd $context
-    docker build -t "$image" -f "$dockerfile" .
+    docker buildx build -t "$image" -f "$dockerfile" .
     popd
     echo "Tagging $image -> $image:$tag"
     docker tag "$image" "$image:$tag"

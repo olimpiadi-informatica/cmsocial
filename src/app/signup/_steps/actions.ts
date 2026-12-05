@@ -7,12 +7,7 @@ import { redirect } from "next/navigation";
 import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 
-import {
-  checkName,
-  checkUsername,
-  finalizeRegistration,
-  getUsernameVariants,
-} from "~/lib/api/auth";
+import { checkName, checkUsername, finalizeRegistration } from "~/lib/api/auth";
 import { auth } from "~/lib/auth";
 import { getAuthError } from "~/lib/auth/errors";
 import { RegistrationStep } from "~/lib/auth/types";
@@ -106,21 +101,9 @@ export async function step3(username: string, firstName: string, lastName: strin
   const err = checkName(firstName, lastName) ?? checkUsername(username);
   if (err) return err;
 
-  const usernameVariants = await getUsernameVariants(username);
-  if (usernameVariants.length > 0) {
-    return msg`Username non disponibile`;
-  }
-
   try {
-    await auth.api.updateUser({
-      headers: await headers(),
-      body: {
-        name: `${firstName} ${lastName}`,
-        username,
-      },
-    });
-
-    await finalizeRegistration(user.id, username, firstName, lastName);
+    const finalizeError = await finalizeRegistration(user.id, username, firstName, lastName);
+    if (finalizeError) return finalizeError;
   } catch (err) {
     return getAuthError(err);
   }

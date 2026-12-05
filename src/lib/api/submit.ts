@@ -6,7 +6,7 @@ import { and, count, eq, gt, sql } from "drizzle-orm";
 import { isString } from "es-toolkit";
 
 import { cmsDb } from "~/lib/db";
-import { files, participations, submissions, tasks } from "~/lib/db/schema-cms";
+import { files, participations, submissions } from "~/lib/db/schema-cms";
 import { logger } from "~/lib/logger";
 import { getSessionUser } from "~/lib/user";
 
@@ -27,7 +27,8 @@ export async function submit(
   const task = await getTask(taskName);
   if (!task) return { error: msg`Task non trovato` };
 
-  if (await checkPastSubmissions(taskName, user.cmsId)) {
+  // Best-effort early check, so that requests already over the limit do not upload files.
+  if (await hasRecentSubmissions(cmsDb, task.id, user.cmsId)) {
     return { error: msg`Sottoposizioni troppo frequenti` };
   }
 
@@ -66,42 +67,60 @@ export async function submit(
 
   let submissionId: number;
   try {
-    submissionId = await cmsDb.transaction(async (tx) => {
-      const participationId = tx
-        .select({ id: participations.id })
-        .from(participations)
-        .where(
-          and(
-            eq(participations.userId, user.cmsId),
-            eq(participations.contestId, Number(process.env.CMS_CONTEST_ID)),
-          ),
+    const result = await cmsDb.transaction(
+      async (
+        tx,
+      ): Promise<{ submissionId: number; error?: never } | { error: MessageDescriptor }> => {
+        // Serialize submissions of the same user and task: the rate-limit
+        // check and the insert must run in the same transaction, under a
+        // lock, otherwise concurrent requests can both pass the check.
+        await tx.execute(
+          sql`SELECT pg_advisory_xact_lock(hashtextextended(${`${user.cmsId}:${task.id}`}, 0))`,
         );
 
-      const opaqueId = BigInt(`0x${randomBytes(8).toString("hex")}`) & ((1n << 63n) - 1n);
+        if (await hasRecentSubmissions(tx, task.id, user.cmsId)) {
+          return { error: msg`Sottoposizioni troppo frequenti` };
+        }
 
-      const [submission] = await tx
-        .insert(submissions)
-        .values({
-          opaqueId,
-          participationId: sql`${participationId}`,
-          taskId: task.id,
-          timestamp: sql`NOW()`,
-          language,
-          comment: "",
-          official: true,
-        })
-        .returning();
+        const participationId = tx
+          .select({ id: participations.id })
+          .from(participations)
+          .where(
+            and(
+              eq(participations.userId, user.cmsId),
+              eq(participations.contestId, Number(process.env.CMS_CONTEST_ID)),
+            ),
+          );
 
-      await tx.insert(files).values(
-        Object.entries(submissionFiles).map(([filename, digest]) => ({
-          submissionId: submission.id,
-          filename,
-          digest,
-        })),
-      );
+        const opaqueId = randomBytes(8).readBigUInt64BE() >> 1n;
 
-      return submission.id;
-    });
+        const [submission] = await tx
+          .insert(submissions)
+          .values({
+            opaqueId,
+            participationId: sql`${participationId}`,
+            taskId: task.id,
+            timestamp: sql`NOW()`,
+            language,
+            comment: "",
+            official: true,
+          })
+          .returning();
+
+        await tx.insert(files).values(
+          Object.entries(submissionFiles).map(([filename, digest]) => ({
+            submissionId: submission.id,
+            filename,
+            digest,
+          })),
+        );
+
+        return { submissionId: submission.id };
+      },
+    );
+
+    if (result.error) return result;
+    submissionId = result.submissionId;
   } catch (err) {
     logger.error("Failed to insert submission", err);
     return { error: msg`Errore durante l'invio della sottoposizione` };
@@ -116,17 +135,18 @@ export async function submit(
   return { submissionId };
 }
 
-async function checkPastSubmissions(taskName: string, userId: number) {
-  const [res] = await cmsDb
-    .select({
-      count: count(),
-    })
+async function hasRecentSubmissions(
+  db: Omit<typeof cmsDb, "$client">,
+  taskId: number,
+  userId: number,
+) {
+  const [res] = await db
+    .select({ count: count() })
     .from(submissions)
-    .innerJoin(tasks, eq(tasks.id, submissions.taskId))
     .innerJoin(participations, eq(participations.id, submissions.participationId))
     .where(
       and(
-        eq(tasks.name, taskName),
+        eq(submissions.taskId, taskId),
         eq(participations.userId, userId),
         gt(submissions.timestamp, sql`NOW() - INTERVAL '1 minute'`),
       ),
