@@ -96,12 +96,11 @@ msgstr "Acceptat"
 msgid "Account associato a un altro utente"
 msgstr "Cont asociat cu alt utilizator"
 
-#: src/app/(training)/settings/layout-client.tsx
-#: src/app/(training)/settings/social/page.tsx
+#: src/app/(training)/settings/account/social-accounts.tsx
 msgid "Account collegati"
 msgstr "Conturi conectate"
 
-#: src/app/(training)/settings/social/actions.ts
+#: src/app/(training)/settings/account/actions.ts
 msgid "Account collegato con successo!"
 msgstr "Cont conectat cu succes!"
 
@@ -119,7 +118,7 @@ msgstr "Cont deja conectat"
 msgid "Account non trovato"
 msgstr "Cont negăsit"
 
-#: src/app/(training)/settings/social/actions.ts
+#: src/app/(training)/settings/account/actions.ts
 msgid "Account scollegato con successo!"
 msgstr "Cont deconectat cu succes!"
 
@@ -131,7 +130,7 @@ msgstr "Admin"
 msgid "Aggiorna dati"
 msgstr "Actualizează informațiile"
 
-#: src/app/(training)/settings/school/page.tsx
+#: src/app/(training)/settings/profile/page.tsx
 msgid "Aggiorna scuola"
 msgstr "Actualizează școala"
 
@@ -222,7 +221,7 @@ msgstr "Asigură-te că numești clasa ta \"{0}\", altfel compilarea va eșua."
 msgid "Attenzione:"
 msgstr "Atenție:"
 
-#: src/app/(training)/settings/delete/page.tsx
+#: src/app/(training)/settings/delete/delete-form.tsx
 #: src/app/(training)/user/[username]/delete.tsx
 msgid "Attenzione! Questa azione è irreversibile."
 msgstr "Atenție! Această acțiune este ireversibilă."
@@ -259,6 +258,10 @@ msgstr "Bronz"
 msgid "Browser non supportato. Usa Chrome o Edge."
 msgstr "Browser nesuportat. Folosește Chrome sau Edge."
 
+#: src/app/(training)/settings/account/change-email-form.tsx
+msgid "Cambia email"
+msgstr "Schimbă adresa de e-mail"
+
 #: src/app/(training)/(terry)/task/terry/[name]/submit/page-client.tsx
 msgid "Cambia input"
 msgstr "Schimbă inputul"
@@ -277,6 +280,8 @@ msgid "Cancella account"
 msgstr "Șterge contul"
 
 #: src/app/(training)/forgot-password/actions.ts
+#: src/app/(training)/settings/account/actions.ts
+#: src/app/(training)/settings/delete/actions.ts
 #: src/app/signup/_steps/actions.ts
 msgid "Captcha non valido"
 msgstr "Captcha invalid"
@@ -332,7 +337,7 @@ msgstr "Coduri de rezervă neactivate"
 msgid "Cognome non valido"
 msgstr "Nume de familie invalid"
 
-#: src/app/(training)/settings/social/page.tsx
+#: src/app/(training)/settings/account/social-accounts.tsx
 msgid "Collega account"
 msgstr "Conectează contul"
 
@@ -358,7 +363,7 @@ msgstr "Compilare eșuată"
 msgid "Compilazione in corso"
 msgstr "Se compilează"
 
-#: src/app/(training)/settings/school/page.tsx
+#: src/app/(training)/settings/profile/page.tsx
 #: src/app/signup/_steps/step4.tsx
 msgid "Comune"
 msgstr "Oraș"
@@ -426,7 +431,6 @@ msgid "Data e ora:"
 msgstr "Data și ora:"
 
 #: src/app/(training)/settings/profile/actions.ts
-#: src/app/(training)/settings/school/actions.ts
 msgid "Dati aggiornati con successo"
 msgstr "Informații actualizate cu succes"
 
@@ -481,12 +485,12 @@ msgid "Editor di grafi"
 msgstr "Editor de grafuri"
 
 #: src/app/(training)/(email-callback)/delete-account/page-client.tsx
-#: src/app/(training)/settings/delete/page.tsx
+#: src/app/(training)/settings/delete/delete-form.tsx
 #: src/app/(training)/user/[username]/delete.tsx
 msgid "Elimina account"
 msgstr "Șterge contul"
 
-#: src/app/(training)/settings/delete/page.tsx
+#: src/app/(training)/settings/delete/delete-form.tsx
 #: src/app/(training)/user/[username]/delete.tsx
 msgid "Eliminazione account"
 msgstr "Ștergere cont"
@@ -498,6 +502,10 @@ msgstr "Email deja existentă"
 #: src/lib/auth/errors.ts
 msgid "Email già verificata"
 msgstr "E-mail deja verificat"
+
+#: src/app/auth/callback/credential/route.ts
+msgid "Email modificata con successo!"
+msgstr "Adresa de e-mail a fost modificată cu succes!"
 
 #: src/lib/auth/errors.ts
 msgid "Email non trovata"
@@ -516,6 +524,7 @@ msgstr "Email neverificată"
 msgid "Email o password non validi"
 msgstr "Email sau parolă invalidă"
 
+#: src/app/(training)/settings/account/actions.ts
 #: src/lib/auth/errors.ts
 msgid "Email uguale alla precedente"
 msgstr "Email este la fel ca precedenta"
@@ -660,7 +669,7 @@ msgstr "Forum"
 msgid "Foto profilo di {0}"
 msgstr "Fotografie de profil a lui {0}"
 
-#: src/app/(training)/settings/delete/page.tsx
+#: src/app/(training)/settings/delete/delete-form.tsx
 #: src/app/(training)/user/[username]/delete.tsx
 msgid "Frase di conferma"
 msgstr "Frază de confirmare"
@@ -688,6 +697,11 @@ msgstr "Concursuri oficiale"
 #: src/lib/api/submit-terry.ts
 msgid "Generare nuovo input"
 msgstr "Generează input nou"
+
+#: src/app/(training)/settings/account/page.tsx
+#: src/app/(training)/settings/layout-client.tsx
+msgid "Gestione account"
+msgstr "Gestionarea contului"
 
 #: src/app/(training)/(home)/footer.tsx
 #: src/app/(training)/tasks/events/page.tsx
@@ -799,7 +813,7 @@ msgstr "Introdu numele de utilizator"
 msgid "Inserisci il tuo nome e cognome e scegli un username"
 msgstr "Introdu numele și prenumele tău și alege un nume de utilizator"
 
-#: src/app/(training)/settings/delete/page.tsx
+#: src/app/(training)/settings/delete/delete-form.tsx
 #: src/app/(training)/user/[username]/delete.tsx
 msgid "Inserisci la frase di conferma"
 msgstr "Introdu fraza de confirmare"
@@ -831,7 +845,7 @@ msgstr "Trimite soluția"
 msgid "Iscriviti"
 msgstr "Participă"
 
-#: src/app/(training)/settings/school/page.tsx
+#: src/app/(training)/settings/profile/page.tsx
 #: src/app/signup/_steps/step4.tsx
 msgid "Istituto"
 msgstr "Școală"
@@ -948,8 +962,11 @@ msgstr "Pune-te la încercare"
 msgid "Ministero dell'Istruzione e del Merito"
 msgstr "Ministerul Educației și al Meritului"
 
-#: src/app/(training)/settings/layout-client.tsx
-#: src/app/(training)/settings/password/page.tsx
+#: src/app/(training)/settings/account/change-email-form.tsx
+msgid "Modifica email"
+msgstr "Modifică adresa de e-mail"
+
+#: src/app/(training)/settings/account/password-form.tsx
 msgid "Modifica password"
 msgstr "Actualizează parola"
 
@@ -958,8 +975,7 @@ msgstr "Actualizează parola"
 msgid "Modifica profilo"
 msgstr "Editează profilul"
 
-#: src/app/(training)/settings/layout-client.tsx
-#: src/app/(training)/settings/school/page.tsx
+#: src/app/(training)/settings/profile/page.tsx
 msgid "Modifica scuola"
 msgstr "Actualizează școala"
 
@@ -1091,7 +1107,11 @@ msgstr "Note:"
 msgid "Novizio"
 msgstr "Novice"
 
-#: src/app/(training)/settings/password/page.tsx
+#: src/app/(training)/settings/account/change-email-form.tsx
+msgid "Nuova email"
+msgstr "Adresă de e-mail nouă"
+
+#: src/app/(training)/settings/account/password-form.tsx
 msgid "Nuova password"
 msgstr "Parolă nouă"
 
@@ -1152,7 +1172,7 @@ msgstr "Parțial corect"
 msgid "Password dimenticata?"
 msgstr "Ai uitat parola?"
 
-#: src/app/(training)/settings/password/actions.ts
+#: src/app/(training)/settings/account/actions.ts
 msgid "Password modificata con successo"
 msgstr "Parola modificată cu succes"
 
@@ -1176,7 +1196,7 @@ msgstr "Parolă prea slabă. Vă rugăm să o schimbați"
 msgid "Password troppo lunga"
 msgstr "Parolă prea lungă"
 
-#: src/app/(training)/settings/delete/page.tsx
+#: src/app/(training)/settings/delete/delete-form.tsx
 #: src/app/(training)/user/[username]/delete.tsx
 msgid "Per continuare, inserisci la frase di conferma:"
 msgstr "Pentru a continua, introdu fraza de confirmare:"
@@ -1221,6 +1241,10 @@ msgstr "Pre-OII"
 #: src/app/(training)/(home)/page.tsx
 msgid "Presentati agli altri aspiranti olimpici nel forum della piattaforma, discuti dei problemi, risolvi tutti i tuoi dubbi su: costrutti di base del tuo linguaggio di programmazione, algoritmi e strutture dati di libreria, tecniche algoritmiche, e tanto altro!"
 msgstr "Prezintă-te celorlalți aspiranți olimpici pe forumul platformei, discută despre probleme și lămurește toate nedumeririle tale legate de: construcțiile de bază ale limbajului tău de programare, algoritmii și structurile de date din bibliotecă, tehnicile algoritmice și multe altele!"
+
+#: src/app/(training)/settings/account/actions.ts
+msgid "Prima di modificare l'email devi verificare l'indirizzo attuale."
+msgstr "Înainte de a modifica adresa de e-mail, trebuie să verifici adresa actuală."
 
 #: src/app/(training)/task/[name]/submit/batch.tsx
 msgid "Probabilmente hai sbagliato a selezionare il linguaggio, in caso contrario ti suggeriamo di smettere di usare Pascal e imparare un linguaggio più moderno."
@@ -1285,7 +1309,7 @@ msgstr "Progres"
 msgid "Provider non trovato"
 msgstr "Furnizor negăsit"
 
-#: src/app/(training)/settings/school/page.tsx
+#: src/app/(training)/settings/profile/page.tsx
 #: src/app/signup/_steps/step4.tsx
 msgid "Provincia"
 msgstr "Județ"
@@ -1328,7 +1352,7 @@ msgstr "Acest input expiră <0/>."
 msgid "Recupera password"
 msgstr "Recuperează parola"
 
-#: src/app/(training)/settings/school/page.tsx
+#: src/app/(training)/settings/profile/page.tsx
 #: src/app/signup/_steps/step4.tsx
 msgid "Regione"
 msgstr "Regiune"
@@ -1404,22 +1428,22 @@ msgstr "Descarcă inputul"
 msgid "Scarica output"
 msgstr "Descarcă outputul"
 
-#: src/app/(training)/settings/school/page.tsx
+#: src/app/(training)/settings/profile/page.tsx
 #: src/app/signup/_steps/step4.tsx
 msgid "Scegli il comune"
 msgstr "Selectează orașul"
 
-#: src/app/(training)/settings/school/page.tsx
+#: src/app/(training)/settings/profile/page.tsx
 #: src/app/signup/_steps/step4.tsx
 msgid "Scegli la provincia"
 msgstr "Selectează județul"
 
-#: src/app/(training)/settings/school/page.tsx
+#: src/app/(training)/settings/profile/page.tsx
 #: src/app/signup/_steps/step4.tsx
 msgid "Scegli la regione"
 msgstr "Selectează regiunea"
 
-#: src/app/(training)/settings/school/page.tsx
+#: src/app/(training)/settings/profile/page.tsx
 #: src/app/signup/_steps/step4.tsx
 msgid "Scegli la scuola"
 msgstr "Selectează școala"
@@ -1658,6 +1682,14 @@ msgstr "Enunțul problemei"
 msgid "Testo semplice"
 msgstr "Text simplu"
 
+#: src/app/(training)/settings/account/actions.ts
+msgid "Ti abbiamo inviato un'email al tuo attuale indirizzo di posta con le prossime istruzioni."
+msgstr "Ți-am trimis un e-mail la adresa ta actuală de e-mail cu următoarele instrucțiuni."
+
+#: src/app/auth/callback/credential/route.ts
+msgid "Ti abbiamo inviato un'email di verifica al nuovo indirizzo."
+msgstr "Ți-am trimis un e-mail de verificare la adresa nouă."
+
 #: src/app/algobadge/(categories)/header.tsx
 msgid "Ti mancano {needed} punti al badge successivo!"
 msgstr "Îți lipsesc {needed} puncte pentru următoarea distincție!"
@@ -1751,11 +1783,10 @@ msgstr "Utilizator deja existent"
 
 #: src/app/(training)/(email-callback)/delete-account/actions.ts
 #: src/app/(training)/guidelines/actions.ts
+#: src/app/(training)/settings/account/actions.ts
 #: src/app/(training)/settings/appearance/actions.ts
 #: src/app/(training)/settings/delete/actions.ts
-#: src/app/(training)/settings/password/actions.ts
 #: src/app/(training)/settings/profile/actions.ts
-#: src/app/(training)/settings/school/actions.ts
 #: src/app/(training)/user/[username]/actions.ts
 #: src/app/signup/_steps/actions.ts
 #: src/lib/api/submit-terry.ts
@@ -1780,7 +1811,7 @@ msgstr "Numărul de persoane care au rezolvat-o:"
 msgid "Vai ai problemi"
 msgstr "Mergi la probleme"
 
-#: src/app/(training)/settings/password/page.tsx
+#: src/app/(training)/settings/account/password-form.tsx
 msgid "Vecchia password"
 msgstr "Parolă veche"
 
@@ -1801,7 +1832,7 @@ msgstr "Vizitează forumul »"
 msgid "Visualizza soluzione"
 msgstr "Vezi soluția"
 
-#: src/app/(training)/settings/delete/page.tsx
+#: src/app/(training)/settings/delete/delete-form.tsx
 msgid "Voglio cancellare il mio account"
 msgstr "Vreau să-mi șterg contul"
 

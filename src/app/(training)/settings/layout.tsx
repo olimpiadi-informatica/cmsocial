@@ -3,12 +3,12 @@ import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { loadLocale } from "~/lib/locale";
-import { getSessionUser, getUserProviders } from "~/lib/user";
+import { getSessionUser } from "~/lib/user";
 
 import { LayoutClient } from "./layout-client";
 
 export const metadata: Metadata = {
-  title: "Training - Modifica profilo",
+  title: "Training - Impostazioni",
 };
 
 type Props = {
@@ -23,11 +23,5 @@ export default async function Layout({ children }: Props) {
     redirect(`/login?redirect=${encodeURIComponent("/settings")}`);
   }
 
-  const hasPasswordAccount = (await getUserProviders()).includes("credential");
-
-  return (
-    <LayoutClient user={user} hasPasswordAccount={hasPasswordAccount}>
-      {children}
-    </LayoutClient>
-  );
+  return <LayoutClient user={user}>{children}</LayoutClient>;
 }

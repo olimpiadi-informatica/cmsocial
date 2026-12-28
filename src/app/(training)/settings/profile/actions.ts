@@ -39,3 +39,24 @@ export async function updateUserProfile(
   const messageId = msg`Dati aggiornati con successo`.id;
   redirect(`/user/${user.username}?notify=${encodeURIComponent(messageId)}`);
 }
+
+export async function updateSchool(
+  institute: string | undefined,
+): Promise<MessageDescriptor | undefined> {
+  const user = await getSessionUser();
+  if (!user) return msg`Utente non autenticato`;
+
+  try {
+    await auth.api.updateUser({
+      headers: await headers(),
+      body: { institute },
+    });
+  } catch (err) {
+    return getAuthError(err);
+  }
+
+  revalidatePath("/", "layout");
+
+  const messageId = msg`Dati aggiornati con successo`.id;
+  redirect(`/user/${user.username}?notify=${encodeURIComponent(messageId)}`);
+}

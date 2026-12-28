@@ -96,12 +96,11 @@ msgstr "Elfogadva"
 msgid "Account associato a un altro utente"
 msgstr "A fiók egy másik felhasználóhoz van társítva"
 
-#: src/app/(training)/settings/layout-client.tsx
-#: src/app/(training)/settings/social/page.tsx
+#: src/app/(training)/settings/account/social-accounts.tsx
 msgid "Account collegati"
 msgstr "Kapcsolt fiókok"
 
-#: src/app/(training)/settings/social/actions.ts
+#: src/app/(training)/settings/account/actions.ts
 msgid "Account collegato con successo!"
 msgstr "Fiók sikeresen csatolva!"
 
@@ -119,7 +118,7 @@ msgstr "A fiók már csatolva van"
 msgid "Account non trovato"
 msgstr "Fiók nem található"
 
-#: src/app/(training)/settings/social/actions.ts
+#: src/app/(training)/settings/account/actions.ts
 msgid "Account scollegato con successo!"
 msgstr "Fiók sikeresen leválasztva!"
 
@@ -131,7 +130,7 @@ msgstr "Admin"
 msgid "Aggiorna dati"
 msgstr "Adatok frissítése"
 
-#: src/app/(training)/settings/school/page.tsx
+#: src/app/(training)/settings/profile/page.tsx
 msgid "Aggiorna scuola"
 msgstr "Iskola frissítése"
 
@@ -222,7 +221,7 @@ msgstr "Győződjön meg róla, hogy az osztálya neve \"{0}\", különben a for
 msgid "Attenzione:"
 msgstr "Figyelem:"
 
-#: src/app/(training)/settings/delete/page.tsx
+#: src/app/(training)/settings/delete/delete-form.tsx
 #: src/app/(training)/user/[username]/delete.tsx
 msgid "Attenzione! Questa azione è irreversibile."
 msgstr "Figyelem! Ez a művelet visszavonhatatlan."
@@ -259,6 +258,10 @@ msgstr "Bronz"
 msgid "Browser non supportato. Usa Chrome o Edge."
 msgstr "Nem támogatott böngésző. Használja a Chrome-ot vagy az Edge-et."
 
+#: src/app/(training)/settings/account/change-email-form.tsx
+msgid "Cambia email"
+msgstr "E-mail cím módosítása"
+
 #: src/app/(training)/(terry)/task/terry/[name]/submit/page-client.tsx
 msgid "Cambia input"
 msgstr "Új bemenet generálása"
@@ -277,6 +280,8 @@ msgid "Cancella account"
 msgstr "Fiók törlése"
 
 #: src/app/(training)/forgot-password/actions.ts
+#: src/app/(training)/settings/account/actions.ts
+#: src/app/(training)/settings/delete/actions.ts
 #: src/app/signup/_steps/actions.ts
 msgid "Captcha non valido"
 msgstr "Érvénytelen captcha"
@@ -332,7 +337,7 @@ msgstr "A biztonsági kódok nincsenek engedélyezve"
 msgid "Cognome non valido"
 msgstr "Érvénytelen vezetéknév"
 
-#: src/app/(training)/settings/social/page.tsx
+#: src/app/(training)/settings/account/social-accounts.tsx
 msgid "Collega account"
 msgstr "Fiók csatolása"
 
@@ -358,7 +363,7 @@ msgstr "Fordítás sikertelen"
 msgid "Compilazione in corso"
 msgstr "Fordítás folyamatban"
 
-#: src/app/(training)/settings/school/page.tsx
+#: src/app/(training)/settings/profile/page.tsx
 #: src/app/signup/_steps/step4.tsx
 msgid "Comune"
 msgstr "Város"
@@ -426,7 +431,6 @@ msgid "Data e ora:"
 msgstr "Dátum és idő:"
 
 #: src/app/(training)/settings/profile/actions.ts
-#: src/app/(training)/settings/school/actions.ts
 msgid "Dati aggiornati con successo"
 msgstr "Adatok sikeresen frissítve"
 
@@ -481,12 +485,12 @@ msgid "Editor di grafi"
 msgstr "Gráf szerkesztő"
 
 #: src/app/(training)/(email-callback)/delete-account/page-client.tsx
-#: src/app/(training)/settings/delete/page.tsx
+#: src/app/(training)/settings/delete/delete-form.tsx
 #: src/app/(training)/user/[username]/delete.tsx
 msgid "Elimina account"
 msgstr "Fiók törlése"
 
-#: src/app/(training)/settings/delete/page.tsx
+#: src/app/(training)/settings/delete/delete-form.tsx
 #: src/app/(training)/user/[username]/delete.tsx
 msgid "Eliminazione account"
 msgstr "Fiók törlése"
@@ -498,6 +502,10 @@ msgstr "Az e-mail cím már létezik"
 #: src/lib/auth/errors.ts
 msgid "Email già verificata"
 msgstr "E-mail cím már megerősítve"
+
+#: src/app/auth/callback/credential/route.ts
+msgid "Email modificata con successo!"
+msgstr "Az e-mail cím sikeresen módosult!"
 
 #: src/lib/auth/errors.ts
 msgid "Email non trovata"
@@ -516,6 +524,7 @@ msgstr "E-mail cím nem ellenőrzött"
 msgid "Email o password non validi"
 msgstr "Érvénytelen e-mail vagy jelszó"
 
+#: src/app/(training)/settings/account/actions.ts
 #: src/lib/auth/errors.ts
 msgid "Email uguale alla precedente"
 msgstr "Az e-mail cím megegyezik az előzővel"
@@ -660,7 +669,7 @@ msgstr "Fórum"
 msgid "Foto profilo di {0}"
 msgstr "{0} profilképe"
 
-#: src/app/(training)/settings/delete/page.tsx
+#: src/app/(training)/settings/delete/delete-form.tsx
 #: src/app/(training)/user/[username]/delete.tsx
 msgid "Frase di conferma"
 msgstr "Megerősítő mondat"
@@ -688,6 +697,11 @@ msgstr "Hivatalos versenyek"
 #: src/lib/api/submit-terry.ts
 msgid "Generare nuovo input"
 msgstr "Új bemenet generálása"
+
+#: src/app/(training)/settings/account/page.tsx
+#: src/app/(training)/settings/layout-client.tsx
+msgid "Gestione account"
+msgstr "Fiókkezelés"
 
 #: src/app/(training)/(home)/footer.tsx
 #: src/app/(training)/tasks/events/page.tsx
@@ -799,7 +813,7 @@ msgstr "Adja meg a felhasználóneveket"
 msgid "Inserisci il tuo nome e cognome e scegli un username"
 msgstr "Adja meg a kereszt- és vezetéknevét, majd válasszon felhasználónevet"
 
-#: src/app/(training)/settings/delete/page.tsx
+#: src/app/(training)/settings/delete/delete-form.tsx
 #: src/app/(training)/user/[username]/delete.tsx
 msgid "Inserisci la frase di conferma"
 msgstr "Adja meg a megerősítő mondatot"
@@ -831,7 +845,7 @@ msgstr "Megoldás beküldése"
 msgid "Iscriviti"
 msgstr "Részvétel"
 
-#: src/app/(training)/settings/school/page.tsx
+#: src/app/(training)/settings/profile/page.tsx
 #: src/app/signup/_steps/step4.tsx
 msgid "Istituto"
 msgstr "Iskola"
@@ -948,8 +962,11 @@ msgstr "Tegye próbára magát"
 msgid "Ministero dell'Istruzione e del Merito"
 msgstr "Oktatási és Érdemi Minisztérium"
 
-#: src/app/(training)/settings/layout-client.tsx
-#: src/app/(training)/settings/password/page.tsx
+#: src/app/(training)/settings/account/change-email-form.tsx
+msgid "Modifica email"
+msgstr "E-mail cím módosítása"
+
+#: src/app/(training)/settings/account/password-form.tsx
 msgid "Modifica password"
 msgstr "Jelszó frissítése"
 
@@ -958,8 +975,7 @@ msgstr "Jelszó frissítése"
 msgid "Modifica profilo"
 msgstr "Profil szerkesztése"
 
-#: src/app/(training)/settings/layout-client.tsx
-#: src/app/(training)/settings/school/page.tsx
+#: src/app/(training)/settings/profile/page.tsx
 msgid "Modifica scuola"
 msgstr "Iskola szerkesztése"
 
@@ -1091,7 +1107,11 @@ msgstr "Jegyzetek:"
 msgid "Novizio"
 msgstr "Kezdő"
 
-#: src/app/(training)/settings/password/page.tsx
+#: src/app/(training)/settings/account/change-email-form.tsx
+msgid "Nuova email"
+msgstr "Új e-mail cím"
+
+#: src/app/(training)/settings/account/password-form.tsx
 msgid "Nuova password"
 msgstr "Új jelszó"
 
@@ -1152,7 +1172,7 @@ msgstr "Részben helyes"
 msgid "Password dimenticata?"
 msgstr "Elfelejtette jelszavát?"
 
-#: src/app/(training)/settings/password/actions.ts
+#: src/app/(training)/settings/account/actions.ts
 msgid "Password modificata con successo"
 msgstr "Jelszó sikeresen módosítva"
 
@@ -1176,7 +1196,7 @@ msgstr "A jelszó túl gyenge. Kérjük, változtassa meg"
 msgid "Password troppo lunga"
 msgstr "Túl hosszú jelszó"
 
-#: src/app/(training)/settings/delete/page.tsx
+#: src/app/(training)/settings/delete/delete-form.tsx
 #: src/app/(training)/user/[username]/delete.tsx
 msgid "Per continuare, inserisci la frase di conferma:"
 msgstr "A folytatáshoz írja be a megerősítő mondatot:"
@@ -1221,6 +1241,10 @@ msgstr "Pre-OII"
 #: src/app/(training)/(home)/page.tsx
 msgid "Presentati agli altri aspiranti olimpici nel forum della piattaforma, discuti dei problemi, risolvi tutti i tuoi dubbi su: costrutti di base del tuo linguaggio di programmazione, algoritmi e strutture dati di libreria, tecniche algoritmiche, e tanto altro!"
 msgstr "Mutatkozzon be a többi leendő olimpikonnak a platform fórumán, beszélje meg a feladatokat, és oszlassa el kétségeit az alábbi témákban: programozási nyelvének alapvető konstrukciói, könyvtári algoritmusok és adatszerkezetek, algoritmikus technikák és még sok más!"
+
+#: src/app/(training)/settings/account/actions.ts
+msgid "Prima di modificare l'email devi verificare l'indirizzo attuale."
+msgstr "Az e-mail cím módosítása előtt meg kell erősítened a jelenlegi címedet."
 
 #: src/app/(training)/task/[name]/submit/batch.tsx
 msgid "Probabilmente hai sbagliato a selezionare il linguaggio, in caso contrario ti suggeriamo di smettere di usare Pascal e imparare un linguaggio più moderno."
@@ -1285,7 +1309,7 @@ msgstr "Előrehaladás"
 msgid "Provider non trovato"
 msgstr "Szolgáltató nem található"
 
-#: src/app/(training)/settings/school/page.tsx
+#: src/app/(training)/settings/profile/page.tsx
 #: src/app/signup/_steps/step4.tsx
 msgid "Provincia"
 msgstr "Megye"
@@ -1328,7 +1352,7 @@ msgstr "Ez a bemenet ekkor jár le: <0/>."
 msgid "Recupera password"
 msgstr "Jelszó visszaállítása"
 
-#: src/app/(training)/settings/school/page.tsx
+#: src/app/(training)/settings/profile/page.tsx
 #: src/app/signup/_steps/step4.tsx
 msgid "Regione"
 msgstr "Régió"
@@ -1404,22 +1428,22 @@ msgstr "Bemenet letöltése"
 msgid "Scarica output"
 msgstr "Kimenet letöltése"
 
-#: src/app/(training)/settings/school/page.tsx
+#: src/app/(training)/settings/profile/page.tsx
 #: src/app/signup/_steps/step4.tsx
 msgid "Scegli il comune"
 msgstr "Válassza ki a várost"
 
-#: src/app/(training)/settings/school/page.tsx
+#: src/app/(training)/settings/profile/page.tsx
 #: src/app/signup/_steps/step4.tsx
 msgid "Scegli la provincia"
 msgstr "Válassza ki a megyét"
 
-#: src/app/(training)/settings/school/page.tsx
+#: src/app/(training)/settings/profile/page.tsx
 #: src/app/signup/_steps/step4.tsx
 msgid "Scegli la regione"
 msgstr "Válassza ki a régiót"
 
-#: src/app/(training)/settings/school/page.tsx
+#: src/app/(training)/settings/profile/page.tsx
 #: src/app/signup/_steps/step4.tsx
 msgid "Scegli la scuola"
 msgstr "Válassza ki az iskolát"
@@ -1658,6 +1682,14 @@ msgstr "Feladat leírása"
 msgid "Testo semplice"
 msgstr "Egyszerű szöveg"
 
+#: src/app/(training)/settings/account/actions.ts
+msgid "Ti abbiamo inviato un'email al tuo attuale indirizzo di posta con le prossime istruzioni."
+msgstr "E-mailt küldtünk a jelenlegi e-mail címedre a következő utasításokkal."
+
+#: src/app/auth/callback/credential/route.ts
+msgid "Ti abbiamo inviato un'email di verifica al nuovo indirizzo."
+msgstr "Megerősítő e-mailt küldtünk az új címre."
+
 #: src/app/algobadge/(categories)/header.tsx
 msgid "Ti mancano {needed} punti al badge successivo!"
 msgstr "{needed} pont hiányzik a következő jelvényig!"
@@ -1751,11 +1783,10 @@ msgstr "A felhasználó már létezik"
 
 #: src/app/(training)/(email-callback)/delete-account/actions.ts
 #: src/app/(training)/guidelines/actions.ts
+#: src/app/(training)/settings/account/actions.ts
 #: src/app/(training)/settings/appearance/actions.ts
 #: src/app/(training)/settings/delete/actions.ts
-#: src/app/(training)/settings/password/actions.ts
 #: src/app/(training)/settings/profile/actions.ts
-#: src/app/(training)/settings/school/actions.ts
 #: src/app/(training)/user/[username]/actions.ts
 #: src/app/signup/_steps/actions.ts
 #: src/lib/api/submit-terry.ts
@@ -1780,7 +1811,7 @@ msgstr "Hányan oldották meg:"
 msgid "Vai ai problemi"
 msgstr "Menjen a feladatokhoz"
 
-#: src/app/(training)/settings/password/page.tsx
+#: src/app/(training)/settings/account/password-form.tsx
 msgid "Vecchia password"
 msgstr "Régi jelszó"
 
@@ -1801,7 +1832,7 @@ msgstr "Látogassa meg a fórumot »"
 msgid "Visualizza soluzione"
 msgstr "Megoldás megtekintése"
 
-#: src/app/(training)/settings/delete/page.tsx
+#: src/app/(training)/settings/delete/delete-form.tsx
 msgid "Voglio cancellare il mio account"
 msgstr "Törölni szeretném a fiókomat"
 

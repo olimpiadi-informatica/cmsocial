@@ -12,13 +12,17 @@ import { getAuthError } from "~/lib/auth/errors";
 import { logger } from "~/lib/logger";
 import { getSessionUser } from "~/lib/user";
 
-export async function deleteUser(): Promise<MessageDescriptor | undefined> {
+export async function deleteUser(
+  recaptchaResponse: string | undefined | null,
+): Promise<MessageDescriptor | undefined> {
   const user = await getSessionUser();
   if (!user) return msg`Utente non autenticato`;
+  if (!recaptchaResponse) return msg`Captcha non valido`;
 
   logger.info("Request to delete user", { user });
 
-  const requestHeaders = await headers();
+  const requestHeaders = new Headers(await headers());
+  requestHeaders.set("x-captcha-response", recaptchaResponse);
   try {
     await auth.api.deleteUser({ headers: requestHeaders, body: {} });
   } catch (err) {

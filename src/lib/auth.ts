@@ -12,7 +12,12 @@ import { legacyCookieHook } from "./auth/legacy-cookie";
 import { ac, roles } from "./auth/permissions";
 import { cmsDb } from "./db";
 import * as schema from "./db/schema-auth";
-import { sendDeleteAccountVerification, sendResetPassword, sendVerificationEmail } from "./email";
+import {
+  sendChangeEmailConfirmation,
+  sendDeleteAccountVerification,
+  sendResetPassword,
+  sendVerificationEmail,
+} from "./email";
 import { afterDeleteUser } from "./user-deletion";
 
 export const auth = betterAuth({
@@ -63,6 +68,10 @@ export const auth = betterAuth({
     sendVerificationEmail,
   },
   user: {
+    changeEmail: {
+      enabled: true,
+      sendChangeEmailConfirmation,
+    },
     deleteUser: {
       enabled: true,
       sendDeleteAccountVerification,
@@ -83,7 +92,13 @@ export const auth = betterAuth({
     captcha({
       provider: "google-recaptcha",
       secretKey: process.env.CAPTCHA_SECRET_KEY!,
-      endpoints: ["/sign-up/email", "/request-password-reset", "/forget-password"],
+      endpoints: [
+        "/sign-up/email",
+        "/request-password-reset",
+        "/forget-password",
+        "/change-email",
+        "/delete-user",
+      ],
     }),
     genericOAuth({
       config: [

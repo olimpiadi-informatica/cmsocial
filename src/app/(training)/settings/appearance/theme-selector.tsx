@@ -53,7 +53,7 @@ export function ThemeSelector({ initialTheme }: { initialTheme: Theme }) {
         <Trans>Tema</Trans>
         {isPending && <span className="loading loading-spinner loading-xs" />}
       </legend>
-      <div className="flex flex-col gap-1 rounded-box border border-base-content/10 bg-base-200 p-1">
+      <div className="grid grid-cols-1 gap-1 rounded-box border border-base-content/10 bg-base-200 p-1 md:grid-cols-2">
         {options.map(({ value, icon: Icon }) => (
           <label
             key={value}

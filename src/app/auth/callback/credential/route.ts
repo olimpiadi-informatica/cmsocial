@@ -13,6 +13,8 @@ export async function GET(request: NextRequest): Promise<Response> {
     redirect(`/?error=${encodeURIComponent(messageId)}`);
   }
 
+  const flow = request.nextUrl.searchParams.get("flow");
+
   try {
     await auth.api.verifyEmail({
       headers: request.headers,
@@ -21,6 +23,16 @@ export async function GET(request: NextRequest): Promise<Response> {
   } catch (err) {
     const messageId = getAuthError(err).id;
     redirect(`/?error=${encodeURIComponent(messageId)}`);
+  }
+
+  if (flow === "change-email-confirmation") {
+    const messageId = msg`Ti abbiamo inviato un'email di verifica al nuovo indirizzo.`.id;
+    redirect(`/?notify=${encodeURIComponent(messageId)}`);
+  }
+
+  if (flow === "change-email-verification") {
+    const messageId = msg`Email modificata con successo!`.id;
+    redirect(`/?notify=${encodeURIComponent(messageId)}`);
   }
 
   const messageId = msg`Email verificata con successo!`.id;

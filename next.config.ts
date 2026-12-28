@@ -29,6 +29,21 @@ const nextConfig: NextConfig = {
         permanent: false,
       },
       {
+        source: "/settings/school",
+        destination: "/settings/profile",
+        permanent: false,
+      },
+      {
+        source: "/settings/password",
+        destination: "/settings/account",
+        permanent: false,
+      },
+      {
+        source: "/settings/social",
+        destination: "/settings/account",
+        permanent: false,
+      },
+      {
         source: "/(wp-|\.git|\.env)(.*)",
         destination: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
         permanent: true,

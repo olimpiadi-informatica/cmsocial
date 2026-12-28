@@ -7,28 +7,17 @@ import { GravatarQuickEditorCore } from "@gravatar-com/quick-editor";
 import { Trans } from "@lingui/react/macro";
 import { Avatar } from "@olinfo/react-components";
 import clsx from "clsx";
-import {
-  ArrowLeft,
-  ChevronRight,
-  GraduationCap,
-  LinkIcon,
-  LockKeyhole,
-  Palette,
-  Pencil,
-  Trash2,
-  UserIcon,
-} from "lucide-react";
+import { ArrowLeft, ChevronRight, Palette, Pencil, Trash2, UserCog, UserIcon } from "lucide-react";
 
 import { Link } from "~/components/link";
 import type { User } from "~/lib/auth/types";
 
 type Props = {
   user: User;
-  hasPasswordAccount: boolean;
   children: ReactNode;
 };
 
-export function LayoutClient({ user, hasPasswordAccount, children }: Props) {
+export function LayoutClient({ user, children }: Props) {
   const page = useSelectedLayoutSegment();
 
   return (
@@ -48,19 +37,9 @@ export function LayoutClient({ user, hasPasswordAccount, children }: Props) {
               <UserIcon size={16} />
               <Trans>Modifica profilo</Trans>
             </SettingsLink>
-            {hasPasswordAccount && (
-              <SettingsLink href="/settings/password">
-                <LockKeyhole size={16} />
-                <Trans>Modifica password</Trans>
-              </SettingsLink>
-            )}
-            <SettingsLink href="/settings/school">
-              <GraduationCap size={16} />
-              <Trans>Modifica scuola</Trans>
-            </SettingsLink>
-            <SettingsLink href="/settings/social">
-              <LinkIcon size={16} />
-              <Trans>Account collegati</Trans>
+            <SettingsLink href="/settings/account">
+              <UserCog size={16} />
+              <Trans>Gestione account</Trans>
             </SettingsLink>
             <SettingsLink href="/settings/appearance">
               <Palette size={16} />

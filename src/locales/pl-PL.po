@@ -96,12 +96,11 @@ msgstr "Zaakceptowano"
 msgid "Account associato a un altro utente"
 msgstr "Konto powiązane z innym użytkownikiem"
 
-#: src/app/(training)/settings/layout-client.tsx
-#: src/app/(training)/settings/social/page.tsx
+#: src/app/(training)/settings/account/social-accounts.tsx
 msgid "Account collegati"
 msgstr "Połączone konta"
 
-#: src/app/(training)/settings/social/actions.ts
+#: src/app/(training)/settings/account/actions.ts
 msgid "Account collegato con successo!"
 msgstr "Konto zostało pomyślnie połączone!"
 
@@ -119,7 +118,7 @@ msgstr "Konto już połączone"
 msgid "Account non trovato"
 msgstr "Konta nie znaleziono"
 
-#: src/app/(training)/settings/social/actions.ts
+#: src/app/(training)/settings/account/actions.ts
 msgid "Account scollegato con successo!"
 msgstr "Konto zostało pomyślnie odłączone!"
 
@@ -131,7 +130,7 @@ msgstr "Administrator"
 msgid "Aggiorna dati"
 msgstr "Zaktualizuj dane"
 
-#: src/app/(training)/settings/school/page.tsx
+#: src/app/(training)/settings/profile/page.tsx
 msgid "Aggiorna scuola"
 msgstr "Zaktualizuj szkołę"
 
@@ -222,7 +221,7 @@ msgstr "Upewnij się, że Twoja klasa nazywa się \"{0}\", w przeciwnym razie ko
 msgid "Attenzione:"
 msgstr "Uwaga:"
 
-#: src/app/(training)/settings/delete/page.tsx
+#: src/app/(training)/settings/delete/delete-form.tsx
 #: src/app/(training)/user/[username]/delete.tsx
 msgid "Attenzione! Questa azione è irreversibile."
 msgstr "Uwaga! Ta akcja jest nieodwracalna."
@@ -259,6 +258,10 @@ msgstr "Brąz"
 msgid "Browser non supportato. Usa Chrome o Edge."
 msgstr "Nieobsługiwana przeglądarka. Użyj Chrome lub Edge."
 
+#: src/app/(training)/settings/account/change-email-form.tsx
+msgid "Cambia email"
+msgstr "Zmień adres e-mail"
+
 #: src/app/(training)/(terry)/task/terry/[name]/submit/page-client.tsx
 msgid "Cambia input"
 msgstr "Wygeneruj nowy input"
@@ -277,6 +280,8 @@ msgid "Cancella account"
 msgstr "Usuń konto"
 
 #: src/app/(training)/forgot-password/actions.ts
+#: src/app/(training)/settings/account/actions.ts
+#: src/app/(training)/settings/delete/actions.ts
 #: src/app/signup/_steps/actions.ts
 msgid "Captcha non valido"
 msgstr "Nieprawidłowa captcha"
@@ -332,7 +337,7 @@ msgstr "Kody zapasowe nieaktywne"
 msgid "Cognome non valido"
 msgstr "Nieprawidłowe nazwisko"
 
-#: src/app/(training)/settings/social/page.tsx
+#: src/app/(training)/settings/account/social-accounts.tsx
 msgid "Collega account"
 msgstr "Połącz konto"
 
@@ -358,7 +363,7 @@ msgstr "Kompilacja nie powiodła się"
 msgid "Compilazione in corso"
 msgstr "Kompilacja w toku"
 
-#: src/app/(training)/settings/school/page.tsx
+#: src/app/(training)/settings/profile/page.tsx
 #: src/app/signup/_steps/step4.tsx
 msgid "Comune"
 msgstr "Miejscowość"
@@ -426,7 +431,6 @@ msgid "Data e ora:"
 msgstr "Data i czas:"
 
 #: src/app/(training)/settings/profile/actions.ts
-#: src/app/(training)/settings/school/actions.ts
 msgid "Dati aggiornati con successo"
 msgstr "Dane zaktualizowano pomyślnie"
 
@@ -481,12 +485,12 @@ msgid "Editor di grafi"
 msgstr "Edytor grafów"
 
 #: src/app/(training)/(email-callback)/delete-account/page-client.tsx
-#: src/app/(training)/settings/delete/page.tsx
+#: src/app/(training)/settings/delete/delete-form.tsx
 #: src/app/(training)/user/[username]/delete.tsx
 msgid "Elimina account"
 msgstr "Usuń konto"
 
-#: src/app/(training)/settings/delete/page.tsx
+#: src/app/(training)/settings/delete/delete-form.tsx
 #: src/app/(training)/user/[username]/delete.tsx
 msgid "Eliminazione account"
 msgstr "Usuwanie konta"
@@ -498,6 +502,10 @@ msgstr "Email już istnieje"
 #: src/lib/auth/errors.ts
 msgid "Email già verificata"
 msgstr "Adres e-mail został już zweryfikowany"
+
+#: src/app/auth/callback/credential/route.ts
+msgid "Email modificata con successo!"
+msgstr "Adres e-mail został pomyślnie zmieniony!"
 
 #: src/lib/auth/errors.ts
 msgid "Email non trovata"
@@ -516,6 +524,7 @@ msgstr "Email nie zweryfikowana"
 msgid "Email o password non validi"
 msgstr "Nieprawidłowy adres email lub nieprawidłowe hasło"
 
+#: src/app/(training)/settings/account/actions.ts
 #: src/lib/auth/errors.ts
 msgid "Email uguale alla precedente"
 msgstr "Email jest taka sama jak poprzednia"
@@ -660,7 +669,7 @@ msgstr "Forum"
 msgid "Foto profilo di {0}"
 msgstr "Zdjęcie profilowe {0}"
 
-#: src/app/(training)/settings/delete/page.tsx
+#: src/app/(training)/settings/delete/delete-form.tsx
 #: src/app/(training)/user/[username]/delete.tsx
 msgid "Frase di conferma"
 msgstr "Zdanie potwierdzające"
@@ -688,6 +697,11 @@ msgstr "Oficjalne zawody"
 #: src/lib/api/submit-terry.ts
 msgid "Generare nuovo input"
 msgstr "Wygeneruj nowy input"
+
+#: src/app/(training)/settings/account/page.tsx
+#: src/app/(training)/settings/layout-client.tsx
+msgid "Gestione account"
+msgstr "Zarządzanie kontem"
 
 #: src/app/(training)/(home)/footer.tsx
 #: src/app/(training)/tasks/events/page.tsx
@@ -799,7 +813,7 @@ msgstr "Wprowadź nazwy użytkowników"
 msgid "Inserisci il tuo nome e cognome e scegli un username"
 msgstr "Wprowadź swoje imię i nazwisko oraz wybierz nazwę użytkownika"
 
-#: src/app/(training)/settings/delete/page.tsx
+#: src/app/(training)/settings/delete/delete-form.tsx
 #: src/app/(training)/user/[username]/delete.tsx
 msgid "Inserisci la frase di conferma"
 msgstr "Wpisz zdanie potwierdzające"
@@ -831,7 +845,7 @@ msgstr "Wyślij rozwiązanie"
 msgid "Iscriviti"
 msgstr "Weź udział"
 
-#: src/app/(training)/settings/school/page.tsx
+#: src/app/(training)/settings/profile/page.tsx
 #: src/app/signup/_steps/step4.tsx
 msgid "Istituto"
 msgstr "Szkoła"
@@ -948,8 +962,11 @@ msgstr "Sprawdź się"
 msgid "Ministero dell'Istruzione e del Merito"
 msgstr "Ministerstwo Edukacji i Zasług"
 
-#: src/app/(training)/settings/layout-client.tsx
-#: src/app/(training)/settings/password/page.tsx
+#: src/app/(training)/settings/account/change-email-form.tsx
+msgid "Modifica email"
+msgstr "Zmień adres e-mail"
+
+#: src/app/(training)/settings/account/password-form.tsx
 msgid "Modifica password"
 msgstr "Zmień hasło"
 
@@ -958,8 +975,7 @@ msgstr "Zmień hasło"
 msgid "Modifica profilo"
 msgstr "Edytuj profil"
 
-#: src/app/(training)/settings/layout-client.tsx
-#: src/app/(training)/settings/school/page.tsx
+#: src/app/(training)/settings/profile/page.tsx
 msgid "Modifica scuola"
 msgstr "Edytuj szkołę"
 
@@ -1091,7 +1107,11 @@ msgstr "Notatki:"
 msgid "Novizio"
 msgstr "Nowicjusz"
 
-#: src/app/(training)/settings/password/page.tsx
+#: src/app/(training)/settings/account/change-email-form.tsx
+msgid "Nuova email"
+msgstr "Nowy adres e-mail"
+
+#: src/app/(training)/settings/account/password-form.tsx
 msgid "Nuova password"
 msgstr "Nowe hasło"
 
@@ -1152,7 +1172,7 @@ msgstr "Częściowo poprawne"
 msgid "Password dimenticata?"
 msgstr "Zapomniałeś hasła?"
 
-#: src/app/(training)/settings/password/actions.ts
+#: src/app/(training)/settings/account/actions.ts
 msgid "Password modificata con successo"
 msgstr "Hasło zostało pomyślnie zmienione"
 
@@ -1176,7 +1196,7 @@ msgstr "Hasło jest zbyt słabe. Zmień je"
 msgid "Password troppo lunga"
 msgstr "Hasło zbyt długie"
 
-#: src/app/(training)/settings/delete/page.tsx
+#: src/app/(training)/settings/delete/delete-form.tsx
 #: src/app/(training)/user/[username]/delete.tsx
 msgid "Per continuare, inserisci la frase di conferma:"
 msgstr "Aby kontynuować, wpisz zdanie potwierdzającą:"
@@ -1221,6 +1241,10 @@ msgstr "Pre-OII"
 #: src/app/(training)/(home)/page.tsx
 msgid "Presentati agli altri aspiranti olimpici nel forum della piattaforma, discuti dei problemi, risolvi tutti i tuoi dubbi su: costrutti di base del tuo linguaggio di programmazione, algoritmi e strutture dati di libreria, tecniche algoritmiche, e tanto altro!"
 msgstr "Przedstaw się innym przyszłym olimpijczykom na forum platformy, dyskutuj o zadaniach i rozwiewaj wszystkie wątpliwości dotyczące: podstawowych konstrukcji Twojego języka programowania, bibliotecznych algorytmów i struktur danych, technik algorytmicznych i wielu innych!"
+
+#: src/app/(training)/settings/account/actions.ts
+msgid "Prima di modificare l'email devi verificare l'indirizzo attuale."
+msgstr "Przed zmianą adresu e-mail musisz zweryfikować aktualny adres."
 
 #: src/app/(training)/task/[name]/submit/batch.tsx
 msgid "Probabilmente hai sbagliato a selezionare il linguaggio, in caso contrario ti suggeriamo di smettere di usare Pascal e imparare un linguaggio più moderno."
@@ -1285,7 +1309,7 @@ msgstr "Postęp"
 msgid "Provider non trovato"
 msgstr "Dostawca nie znaleziony"
 
-#: src/app/(training)/settings/school/page.tsx
+#: src/app/(training)/settings/profile/page.tsx
 #: src/app/signup/_steps/step4.tsx
 msgid "Provincia"
 msgstr "Prowincja"
@@ -1328,7 +1352,7 @@ msgstr "Ten input wygasa <0/>."
 msgid "Recupera password"
 msgstr "Odzyskaj hasło"
 
-#: src/app/(training)/settings/school/page.tsx
+#: src/app/(training)/settings/profile/page.tsx
 #: src/app/signup/_steps/step4.tsx
 msgid "Regione"
 msgstr "Region"
@@ -1404,22 +1428,22 @@ msgstr "Pobierz input"
 msgid "Scarica output"
 msgstr "Pobierz output"
 
-#: src/app/(training)/settings/school/page.tsx
+#: src/app/(training)/settings/profile/page.tsx
 #: src/app/signup/_steps/step4.tsx
 msgid "Scegli il comune"
 msgstr "Wybierz miejscowość"
 
-#: src/app/(training)/settings/school/page.tsx
+#: src/app/(training)/settings/profile/page.tsx
 #: src/app/signup/_steps/step4.tsx
 msgid "Scegli la provincia"
 msgstr "Wybierz prowincję"
 
-#: src/app/(training)/settings/school/page.tsx
+#: src/app/(training)/settings/profile/page.tsx
 #: src/app/signup/_steps/step4.tsx
 msgid "Scegli la regione"
 msgstr "Wybierz region"
 
-#: src/app/(training)/settings/school/page.tsx
+#: src/app/(training)/settings/profile/page.tsx
 #: src/app/signup/_steps/step4.tsx
 msgid "Scegli la scuola"
 msgstr "Wybierz szkołę"
@@ -1658,6 +1682,14 @@ msgstr "Treść problemu"
 msgid "Testo semplice"
 msgstr "Zwykły tekst"
 
+#: src/app/(training)/settings/account/actions.ts
+msgid "Ti abbiamo inviato un'email al tuo attuale indirizzo di posta con le prossime istruzioni."
+msgstr "Wysłaliśmy e-mail na Twój aktualny adres e-mail z dalszymi instrukcjami."
+
+#: src/app/auth/callback/credential/route.ts
+msgid "Ti abbiamo inviato un'email di verifica al nuovo indirizzo."
+msgstr "Wysłaliśmy e-mail weryfikacyjny na nowy adres."
+
 #: src/app/algobadge/(categories)/header.tsx
 msgid "Ti mancano {needed} punti al badge successivo!"
 msgstr "Brakuje Ci {needed} punktów do następnej odznaki!"
@@ -1751,11 +1783,10 @@ msgstr "Użytkownik już istnieje"
 
 #: src/app/(training)/(email-callback)/delete-account/actions.ts
 #: src/app/(training)/guidelines/actions.ts
+#: src/app/(training)/settings/account/actions.ts
 #: src/app/(training)/settings/appearance/actions.ts
 #: src/app/(training)/settings/delete/actions.ts
-#: src/app/(training)/settings/password/actions.ts
 #: src/app/(training)/settings/profile/actions.ts
-#: src/app/(training)/settings/school/actions.ts
 #: src/app/(training)/user/[username]/actions.ts
 #: src/app/signup/_steps/actions.ts
 #: src/lib/api/submit-terry.ts
@@ -1780,7 +1811,7 @@ msgstr "Liczba osób, które rozwiązały:"
 msgid "Vai ai problemi"
 msgstr "Przejdź do problemów"
 
-#: src/app/(training)/settings/password/page.tsx
+#: src/app/(training)/settings/account/password-form.tsx
 msgid "Vecchia password"
 msgstr "Stare hasło"
 
@@ -1801,7 +1832,7 @@ msgstr "Odwiedź forum »"
 msgid "Visualizza soluzione"
 msgstr "Zobacz rozwiązanie"
 
-#: src/app/(training)/settings/delete/page.tsx
+#: src/app/(training)/settings/delete/delete-form.tsx
 msgid "Voglio cancellare il mio account"
 msgstr "Chcę usunąć moje konto"
 

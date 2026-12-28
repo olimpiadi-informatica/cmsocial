@@ -13,6 +13,8 @@ import type StreamTransport from "nodemailer/lib/stream-transport";
 
 import { cmsDb } from "./db";
 import { socialUsers, verifications } from "./db/schema";
+import { ChangeEmailConfirmation } from "./emails/change-email-confirmation";
+import { ChangeEmailVerification } from "./emails/change-email-verification";
 import { DeleteAccount } from "./emails/delete-account";
 import { ResetPassword } from "./emails/reset-password";
 import { SignupEmail } from "./emails/signup-email";
@@ -83,10 +85,27 @@ export function sendResetPassword(data: Data) {
 }
 
 export function sendVerificationEmail(data: Data) {
+  if (data.user.emailVerified) {
+    sendEmailInBackground(
+      data.user.email,
+      "Verifica nuova email - training.olinfo.it",
+      <ChangeEmailVerification origin={origin(data)} token={data.token} />,
+    );
+  } else {
+    sendEmailInBackground(
+      data.user.email,
+      "Verifica email - training.olinfo.it",
+      <SignupEmail origin={origin(data)} token={data.token} />,
+    );
+  }
+  return Promise.resolve();
+}
+
+export function sendChangeEmailConfirmation(data: Data & { newEmail: string }) {
   sendEmailInBackground(
     data.user.email,
-    "Verifica email - training.olinfo.it",
-    <SignupEmail origin={origin(data)} token={data.token} />,
+    "Conferma cambio email - training.olinfo.it",
+    <ChangeEmailConfirmation origin={origin(data)} token={data.token} newEmail={data.newEmail} />,
   );
   return Promise.resolve();
 }
