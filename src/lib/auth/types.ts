@@ -1,3 +1,5 @@
+import type { Theme } from "~/lib/theme";
+
 export enum RegistrationStep {
   Credential = 1,
   Verification = 2,
@@ -18,5 +20,6 @@ export type User = {
   emailVerified: boolean;
   registrationStep: RegistrationStep;
   guidelinesAcceptedAt?: Date | null | undefined;
+  theme?: Theme | null | undefined;
   impersonatedBy?: string | null | undefined;
 };

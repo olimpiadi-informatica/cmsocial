@@ -13,6 +13,7 @@ import {
   GraduationCap,
   LinkIcon,
   LockKeyhole,
+  Palette,
   Pencil,
   Trash2,
   UserIcon,
@@ -60,6 +61,10 @@ export function LayoutClient({ user, hasPasswordAccount, children }: Props) {
             <SettingsLink href="/settings/social">
               <LinkIcon size={16} />
               <Trans>Account collegati</Trans>
+            </SettingsLink>
+            <SettingsLink href="/settings/appearance">
+              <Palette size={16} />
+              <Trans>Aspetto</Trans>
             </SettingsLink>
             <SettingsLink href="/settings/delete">
               <Trash2 size={16} />

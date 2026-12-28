@@ -5,6 +5,8 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import { Layout } from "@olinfo/react-components";
 
 import { loadLocale } from "~/lib/locale";
+import { getTheme } from "~/lib/theme";
+import { getSessionUser } from "~/lib/user";
 
 import { Routing } from "./routing";
 import "./globals.css";
@@ -25,10 +27,11 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  const i18n = await loadLocale();
+  const [i18n, user] = await Promise.all([loadLocale(), getSessionUser()]);
+  const theme = getTheme(user?.theme);
 
   return (
-    <html lang={i18n.locale}>
+    <html lang={i18n.locale} data-theme={theme}>
       <body>
         <Layout>
           <LayoutClient locale={i18n.locale} messages={i18n.messages}>

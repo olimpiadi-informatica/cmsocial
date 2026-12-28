@@ -5,3 +5,620 @@
 html {
   scrollbar-gutter: stable;
 }
+
+/* Keep code blocks in sync with the selected theme, including the legacy theme. */
+html[data-theme="light"] .shiki,
+html[data-theme="light"] .shiki span,
+html[data-theme="legacy"] .shiki,
+html[data-theme="legacy"] .shiki span,
+html[data-theme="system"] .shiki,
+html[data-theme="system"] .shiki span {
+  color: var(--shiki-light, #24292e) !important;
+  background-color: var(--shiki-light-bg, #fff) !important;
+  font-style: var(--shiki-light-font-style) !important;
+  font-weight: var(--shiki-light-font-weight) !important;
+  text-decoration: var(--shiki-light-text-decoration) !important;
+}
+
+html[data-theme="dark"] .shiki,
+html[data-theme="dark"] .shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme="system"] .shiki,
+  html[data-theme="system"] .shiki span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+    font-style: var(--shiki-dark-font-style) !important;
+    font-weight: var(--shiki-dark-font-weight) !important;
+    text-decoration: var(--shiki-dark-text-decoration) !important;
+  }
+}
+
+/*
+ * Legacy theme: recreate the look of the old Bootstrap 3 based cmsocial-ui
+ * (dark navbar, white/grey panels, thin borders, blue buttons, classic tabs)
+ * using only styling overrides.
+ */
+html[data-theme="legacy"] {
+  color-scheme: light;
+}
+
+html[data-theme="legacy"] body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.42857143;
+  color: #333;
+  background-color: #fff;
+}
+
+html[data-theme="legacy"] :where(h1, h2, h3, h4, h5, h6) {
+  font-family: inherit;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+html[data-theme="legacy"] a.link:not(.btn):not(.tab) {
+  color: #337ab7;
+}
+
+html[data-theme="legacy"] a.link:not(.btn):not(.tab):hover {
+  color: #23527c;
+  text-decoration: underline;
+}
+
+/* Navbar */
+html[data-theme="legacy"] .bg-base-300\/85 {
+  background-color: #222 !important;
+  background-image: linear-gradient(to bottom, #3c3c3c 0%, #222 100%);
+  color: #9d9d9d;
+  border-bottom: 1px solid #090909;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 1px 5px rgba(0, 0, 0, 0.75);
+  backdrop-filter: none;
+  min-height: 50px;
+  height: 50px;
+  padding: 0;
+}
+
+html[data-theme="legacy"] .bg-base-300\/85 > div {
+  height: 100%;
+  min-height: 0;
+  padding: 0 15px;
+}
+
+html[data-theme="legacy"] .bg-base-300\/85 .dropdown {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+html[data-theme="legacy"] .bg-base-300\/85 .dropdown > .dropdown-content {
+  top: 100%;
+}
+
+html[data-theme="legacy"] .bg-base-300\/85 .avatar {
+  height: 32px;
+  max-height: none;
+}
+
+html[data-theme="legacy"] .bg-base-300\/85 ul.menu:not(.dropdown-content) {
+  height: 50px;
+  align-items: stretch;
+  padding: 0;
+}
+
+html[data-theme="legacy"] .bg-base-300\/85 ul.menu:not(.dropdown-content) > li {
+  display: flex;
+  align-items: center;
+  height: 50px;
+}
+
+html[data-theme="legacy"] .bg-base-300\/85 ul.menu:not(.dropdown-content) > li > :not(ul) {
+  display: flex;
+  align-items: center;
+  height: 50px;
+}
+
+html[data-theme="legacy"] .bg-base-300\/85 .menu li > a,
+html[data-theme="legacy"] .bg-base-300\/85 .menu li > details > summary {
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+  height: 50px;
+  padding: 0 15px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+html[data-theme="legacy"] .bg-base-300\/85 .dropdown-content li > :is(a, button) {
+  width: 100%;
+  min-height: 26px;
+  height: auto;
+  padding: 3px 20px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+}
+
+html[data-theme="legacy"] .bg-base-300\/85 a,
+html[data-theme="legacy"] .bg-base-300\/85 button {
+  color: #9d9d9d;
+}
+
+html[data-theme="legacy"] .bg-base-300\/85 a:hover,
+html[data-theme="legacy"] .bg-base-300\/85 button:hover {
+  color: #fff;
+}
+
+html[data-theme="legacy"] .bg-base-300\/85 .menu li > a,
+html[data-theme="legacy"] .bg-base-300\/85 .menu li > button {
+  border-radius: 0;
+}
+
+html[data-theme="legacy"] .bg-base-300\/85 .menu li > a:hover,
+html[data-theme="legacy"] .bg-base-300\/85 .menu li > button:hover {
+  background-color: #101010;
+  color: #fff;
+}
+
+html[data-theme="legacy"] .bg-base-300\/85 .dropdown-content {
+  background-color: #222;
+  color: #9d9d9d;
+  border-color: #090909;
+  border-radius: 0 0 4px 4px;
+  box-shadow: none;
+  flex-wrap: nowrap;
+}
+
+html[data-theme="legacy"] .bg-base-300\/85 .dropdown-content a,
+html[data-theme="legacy"] .bg-base-300\/85 .dropdown-content button {
+  color: #9d9d9d;
+}
+
+html[data-theme="legacy"] .bg-base-300\/85 .dropdown-content a:hover,
+html[data-theme="legacy"] .bg-base-300\/85 .dropdown-content button:hover,
+html[data-theme="legacy"] .bg-base-300\/85 .dropdown-content .active {
+  background-color: #080808;
+  color: #fff;
+}
+
+/* Buttons */
+html[data-theme="legacy"] .btn {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.42857143;
+  border-radius: var(--rounded-btn, 4px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 1px 1px rgba(0, 0, 0, 0.075);
+  transition: all 0.15s ease-in-out;
+}
+
+html[data-theme="legacy"] .btn:not(.btn-ghost):not(.btn-link) {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(0, 0, 0, 0.08) 100%
+  );
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.2);
+}
+
+html[data-theme="legacy"]
+  .btn:not(.btn-circle):not(.btn-square):not(.btn-xs):not(.btn-sm):not(.btn-lg) {
+  height: 34px;
+  min-height: 34px;
+  padding: 6px 12px;
+}
+
+html[data-theme="legacy"] .btn.btn-xs {
+  height: 22px;
+  min-height: 22px;
+  padding: 1px 5px;
+  font-size: 12px;
+}
+
+html[data-theme="legacy"] .btn.btn-sm {
+  height: 30px;
+  min-height: 30px;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+html[data-theme="legacy"] .btn.btn-lg {
+  height: 46px;
+  min-height: 46px;
+  padding: 10px 16px;
+  font-size: 18px;
+}
+
+html[data-theme="legacy"] .btn-ghost {
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+html[data-theme="legacy"] .btn:not(.btn-ghost):not(.btn-link):hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+html[data-theme="legacy"] .avatar img {
+  border-radius: 9999px;
+}
+
+/* Submit buttons were green (btn-success) in the old theme */
+html[data-theme="legacy"] button[type="submit"].btn-primary {
+  background-color: #5cb85c;
+  border-color: #4cae4c;
+  color: #fff;
+}
+
+html[data-theme="legacy"] button[type="submit"].btn-primary:hover {
+  background-color: #449d44;
+  border-color: #398438;
+}
+
+/* Form controls */
+html[data-theme="legacy"] .label-text {
+  font-size: 14px;
+  font-weight: 700;
+  color: #333;
+}
+
+html[data-theme="legacy"] .input,
+html[data-theme="legacy"] .select,
+html[data-theme="legacy"] .textarea {
+  font-size: 14px;
+  line-height: 1.42857143;
+  color: #555;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075);
+  transition:
+    border-color ease-in-out 0.15s,
+    box-shadow ease-in-out 0.15s;
+}
+
+html[data-theme="legacy"] .input,
+html[data-theme="legacy"] .select {
+  height: 34px;
+  min-height: 34px;
+  padding: 6px 12px;
+}
+
+/* File inputs keep the browser's native look, as in the old Bootstrap theme */
+html[data-theme="legacy"] .file-input {
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-size: 13.3333px;
+  color: #555;
+}
+
+html[data-theme="legacy"] .file-input::file-selector-button {
+  all: revert;
+}
+
+html[data-theme="legacy"] .select {
+  padding-right: 2.5rem;
+}
+
+html[data-theme="legacy"] .textarea {
+  height: auto;
+  min-height: 34px;
+  padding: 6px 12px;
+}
+
+html[data-theme="legacy"] .input:focus,
+html[data-theme="legacy"] .input:focus-within,
+html[data-theme="legacy"] .select:focus,
+html[data-theme="legacy"] .textarea:focus,
+html[data-theme="legacy"] .file-input:focus {
+  border-color: #66afe9;
+  outline: 0;
+  box-shadow:
+    inset 0 1px 1px rgba(0, 0, 0, 0.075),
+    0 0 8px rgba(102, 175, 233, 0.6);
+}
+
+html[data-theme="legacy"] .checkbox,
+html[data-theme="legacy"] .radio {
+  border-color: #ccc;
+}
+
+/* Panels, cards and lists */
+html[data-theme="legacy"] .card {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+  --padding-card: 15px;
+}
+
+html[data-theme="legacy"] .modal-box {
+  background-color: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme="legacy"] .dropdown-content {
+  background-color: #fff;
+  color: #333;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+}
+
+html[data-theme="legacy"] section.bg-base-200 {
+  background-color: #eee;
+}
+
+html[data-theme="legacy"] .menu.rounded-box.bg-base-200 {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+  padding: 0;
+}
+
+html[data-theme="legacy"] .menu.rounded-box.bg-base-200 > li + li {
+  border-top: 1px solid #ddd;
+}
+
+html[data-theme="legacy"] .menu.rounded-box.bg-base-200 :where(li > a, li > button) {
+  border-radius: 0;
+  padding: 14px 15px;
+  font-size: 14px;
+  line-height: 20px;
+  color: #333;
+}
+
+html[data-theme="legacy"] .menu.rounded-box.bg-base-200 :where(li > a, li > button):hover {
+  background-color: #f5f5f5;
+  color: #333;
+}
+
+html[data-theme="legacy"] .hero {
+  background-color: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+}
+
+html[data-theme="legacy"] footer.footer {
+  border-top: 1px solid #ddd;
+}
+
+/* Tabs (old nav-tabs) */
+html[data-theme="legacy"] .tabs-boxed {
+  background-color: transparent;
+  border-radius: 0;
+  border-bottom: 1px solid #ddd;
+  padding: 0;
+  gap: 0;
+}
+
+html[data-theme="legacy"] .tabs-boxed .tab {
+  height: auto;
+  padding: 10px 15px;
+  margin-bottom: -1px;
+  border: 1px solid transparent;
+  border-radius: 4px 4px 0 0;
+  background-color: transparent;
+  color: #337ab7;
+  font-size: 14px;
+  line-height: 1.42857143;
+}
+
+html[data-theme="legacy"] .tabs-boxed .tab:hover {
+  border-color: #eee #eee #ddd;
+  background-color: #eee;
+  color: #23527c;
+}
+
+html[data-theme="legacy"] .tabs-boxed .tab-active,
+html[data-theme="legacy"]
+  .tabs-boxed
+  :is(.tab-active, [aria-selected="true"]):not(.tab-disabled):not([disabled]) {
+  background-color: #fff !important;
+  color: #555 !important;
+  border-color: #ddd #ddd #fff !important;
+  border-bottom-color: transparent !important;
+}
+
+/* Pagination (old Bootstrap .pagination colors) */
+html[data-theme="legacy"] .join.justify-center > .join-item {
+  background-color: #fff;
+  border-color: #ddd;
+  border-radius: 0;
+  box-shadow: none;
+  color: #337ab7;
+}
+
+html[data-theme="legacy"] .join.justify-center > .join-item + .join-item {
+  margin-inline-start: -1px;
+}
+
+html[data-theme="legacy"] .join.justify-center > .join-item:first-child {
+  border-start-start-radius: 4px;
+  border-end-start-radius: 4px;
+}
+
+html[data-theme="legacy"] .join.justify-center > .join-item:last-child {
+  border-start-end-radius: 4px;
+  border-end-end-radius: 4px;
+}
+
+html[data-theme="legacy"]
+  .join.justify-center
+  > .join-item:not(.btn-disabled):not([class*="btn-active"]):hover {
+  background-color: #eee;
+  color: #23527c;
+}
+
+html[data-theme="legacy"] .join.justify-center > [class*="btn-active"] {
+  background-color: #337ab7 !important;
+  border-color: #337ab7 !important;
+  color: #fff;
+  position: relative;
+  z-index: 1;
+}
+
+html[data-theme="legacy"] .join.justify-center > .btn-disabled {
+  background-color: #fff;
+  border-color: #ddd;
+  color: #777;
+}
+
+/* Markdown / prose */
+html[data-theme="legacy"] .prose {
+  --tw-prose-body: #333;
+  --tw-prose-headings: #333;
+  --tw-prose-lead: #777;
+  --tw-prose-links: #337ab7;
+  --tw-prose-bold: #333;
+  --tw-prose-counters: #777;
+  --tw-prose-bullets: #777;
+  --tw-prose-hr: #ddd;
+  --tw-prose-quotes: #333;
+  --tw-prose-quote-borders: #ddd;
+  --tw-prose-captions: #777;
+  --tw-prose-code: #333;
+  --tw-prose-pre-code: #333;
+  --tw-prose-pre-bg: #f5f5f5;
+  --tw-prose-th-borders: #ddd;
+  --tw-prose-td-borders: #ddd;
+}
+
+html[data-theme="legacy"] .prose blockquote {
+  background-color: #f9f9f9;
+  border-left: 5px solid #eee;
+  border-radius: 4px;
+  padding: 10px 20px;
+  font-size: 17.5px;
+  font-style: normal;
+  font-weight: 400;
+  quotes: none;
+}
+
+html[data-theme="legacy"] .prose :where(code):not(:where(pre *)) {
+  color: #c7254e;
+  background-color: #f9f2f4;
+  border-radius: 4px;
+  padding: 2px 4px;
+  font-size: 90%;
+}
+
+html[data-theme="legacy"] .prose pre {
+  background-color: #f5f5f5;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  color: #333;
+}
+
+/* Outcome / score badges (old theme: solid pills, list rows tinted by outcome) */
+html[data-theme="legacy"] .rounded-lg.bg-red-400 {
+  background-color: #fa5555;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: 10px;
+}
+
+html[data-theme="legacy"] .rounded-lg:is(.bg-orange-400, .bg-yellow-400, .bg-lime-400) {
+  background-color: #f3a22a;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: 10px;
+}
+
+html[data-theme="legacy"] .rounded-lg.bg-green-400 {
+  background-color: #25ad25;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: 10px;
+}
+
+html[data-theme="legacy"] .menu li > a:has(> .rounded-lg.bg-red-400) {
+  background-color: #f2dede;
+  color: #b94a48;
+}
+
+html[data-theme="legacy"]
+  .menu
+  li
+  > a:has(> .rounded-lg:is(.bg-orange-400, .bg-yellow-400, .bg-lime-400)) {
+  background-color: #f8e5bd;
+  color: #9c742f;
+}
+
+html[data-theme="legacy"] .menu li > a:has(> .rounded-lg.bg-green-400) {
+  background-color: #dff0d8;
+  color: #468847;
+}
+
+/* Difficulty stars (old theme: yellow stars, empty ones grey) */
+html[data-theme="legacy"] .mask[class*="bg-"] {
+  background-color: #ffbf00 !important;
+}
+
+html[data-theme="legacy"] .mask[class*="--tw-bg-opacity"] {
+  background-color: #d9d9d9 !important;
+}
+
+/* Bootstrap-style grey borders */
+html[data-theme="legacy"] .border-base-content\/10,
+html[data-theme="legacy"] .border-base-content\/20,
+html[data-theme="legacy"] .border-base-content\/30,
+html[data-theme="legacy"] .border-base-content\/40 {
+  border-color: #ddd;
+}
+
+html[data-theme="legacy"] .bg-base-content\/30 {
+  background-color: #ddd;
+}
+
+/* Sharper corners and lighter shadows */
+html[data-theme="legacy"]
+  :where(
+    .rounded-lg,
+    .rounded-xl,
+    .rounded-2xl,
+    .rounded-3xl,
+    .rounded-t-xl,
+    .rounded-l-xl,
+    .rounded-bl-xl,
+    .rounded-sm,
+    .rounded-xs,
+    .rounded-r-\[1\.25rem\]
+  ) {
+  border-radius: 4px;
+}
+
+html[data-theme="legacy"]
+  :where(.shadow, .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl) {
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+}

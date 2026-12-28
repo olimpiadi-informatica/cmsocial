@@ -1,6 +1,8 @@
 import { type SQL, sql } from "drizzle-orm";
 import { boolean, integer, pgTable, text, timestamp, varchar } from "drizzle-orm/pg-core";
 
+import type { Theme } from "~/lib/theme";
+
 export const socialUsers = pgTable("social_users", {
   id: text("auth_id").primaryKey(),
   cmsId: integer("id").notNull(),
@@ -21,6 +23,7 @@ export const socialUsers = pgTable("social_users", {
   banReason: text("ban_reason"),
   banExpires: timestamp("ban_expires"),
   guidelinesAcceptedAt: timestamp("guidelines_accepted_at"),
+  theme: text("theme").$type<Theme>().default("system").notNull(),
   registrationStep: integer("registration_step").notNull(),
   createdAt: timestamp("registration_time").notNull(),
   updatedAt: timestamp("updated_at").notNull(),

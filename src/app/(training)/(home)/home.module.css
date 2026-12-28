@@ -15,6 +15,25 @@
   }
 }
 
+:global(html[data-theme="light"]) .title,
+:global(html[data-theme="legacy"]) .title {
+  width: auto;
+  color: var(--fallback-bc, oklch(var(--bc) / 1));
+}
+
+:global(html[data-theme="light"]) .title > span,
+:global(html[data-theme="legacy"]) .title > span {
+  margin-top: 0;
+  white-space: normal;
+}
+
+:global(html[data-theme="light"]) .titleGradient,
+:global(html[data-theme="legacy"]) .titleGradient {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: inherit;
+}
+
 .avatar img {
   @apply rounded-lg;
 }

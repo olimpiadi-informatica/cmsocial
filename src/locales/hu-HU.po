@@ -33,10 +33,6 @@ msgstr "<0>A hivatalos megoldások beküldését az <1>irányelvek</1> tiltják.
 msgid "<0>Memoria utilizzata</0>:"
 msgstr "<0>Felhasznált memória</0>:"
 
-#: src/app/(training)/(home)/page.tsx
-msgid "<0>Portale di allenamento delle</0> <1>Olimpiadi Italiane di Informatica</1>"
-msgstr "<1>Olasz Informatikai Olimpia</1> <0>edző webhelye</0>"
-
 #: src/app/(training)/task/[name]/submissions/[id]/page-client.tsx
 msgid "<0>Tempo di compilazione</0>:"
 msgstr "<0>Fordítási idő</0>:"
@@ -58,6 +54,14 @@ msgstr "Bejelentkezés"
 #: src/components/navbar/login-button.tsx
 msgid "Accedi / Registrati"
 msgstr "Bejelentkezés / Regisztráció"
+
+#: src/app/(training)/(home)/page.tsx
+msgid "Accedi alle statistiche"
+msgstr "Tekintse meg a statisztikákat"
+
+#: src/app/(training)/(home)/page.tsx
+msgid "Accedi alle statistiche »"
+msgstr "Tekintse meg a statisztikákat »"
 
 #: src/components/oauth/button.tsx
 msgid "Accedi con {name}"
@@ -146,10 +150,13 @@ msgstr "{0} címke hozzáadása"
 msgid "Aiuto"
 msgstr "Segítség"
 
-#: src/app/(training)/(home)/page.tsx
 #: src/app/(training)/navbar.tsx
 msgid "Algobadge"
 msgstr "Algobadge"
+
+#: src/app/(training)/(home)/page.tsx
+msgid "Algobadge »"
+msgstr "Algobadge »"
 
 #: src/app/(training)/task/[name]/attachments/page.tsx
 #: src/app/(training)/task/[name]/tabs.tsx
@@ -190,9 +197,18 @@ msgstr "Gmail megnyitása"
 msgid "Archi del grafo"
 msgstr "Gráf élek"
 
+#: src/app/(training)/(home)/page.tsx
+msgid "Archivio dei problemi »"
+msgstr "Feladatarchívum »"
+
 #: src/app/algobadge/bulk/common.ts
 msgid "Argento"
 msgstr "Ezüst"
+
+#: src/app/(training)/settings/appearance/page.tsx
+#: src/app/(training)/settings/layout-client.tsx
+msgid "Aspetto"
+msgstr "Megjelenés"
 
 #. placeholder {0}: task.submissionFormat[0].replace(".%l", "")
 #: src/app/(training)/task/[name]/submit/batch.tsx
@@ -256,10 +272,6 @@ msgstr "Jelszó frissítése"
 msgid "Cancella account"
 msgstr "Fiók törlése"
 
-#: src/app/(training)/(email-callback)/delete-account/actions.ts
-msgid "Cancellazione dell'account non completata. Contatta assistenza."
-msgstr "A fiók törlése nem fejeződött be. Lépjen kapcsolatba az ügyfélszolgálattal."
-
 #: src/app/(training)/forgot-password/actions.ts
 #: src/app/signup/_steps/actions.ts
 msgid "Captcha non valido"
@@ -281,6 +293,10 @@ msgstr "Kategóriák"
 #: src/components/forum-posts.tsx
 msgid "Cerca altri argomenti"
 msgstr "További témák keresése"
+
+#: src/app/(training)/settings/appearance/theme-selector.tsx
+msgid "Chiaro"
+msgstr "Világos"
 
 #: src/app/(training)/navbar.tsx
 msgid "Classifica"
@@ -344,8 +360,8 @@ msgid "Comune"
 msgstr "Város"
 
 #: src/app/(training)/(home)/page.tsx
-msgid "Con Algobadge ti guideremo attraverso una selezione di task, ordinati per difficoltà, che ti permetteranno di esplorare nuove tecniche algoritmiche in modo graduale."
-msgstr "Az Algobadge segítségével végigvezetünk egy kiválasztott feladatokon, amelyek nehézség szerint rendezve vannak, és lehetővé teszik az új algoritmikus technikák fokozatos megismerését."
+msgid "Con algobadge ti guideremo attraverso una selezione accurata di task da risolvere, ordinati per difficoltà crescente, che ti permetteranno di esplorare nuove tecniche algoritmiche in modo graduale ed efficace."
+msgstr "Az Algobadge segítségével gondosan kiválasztott, növekvő nehézségi sorrendbe rendezett feladatokon vezetjük végig, amelyek lehetővé teszik, hogy fokozatosan és hatékonyan ismerkedjen meg új algoritmikus technikákkal."
 
 #: src/app/(training)/(email-callback)/delete-account/page-client.tsx
 msgid "Conferma"
@@ -506,6 +522,10 @@ msgstr "E-mail cím sikeresen ellenőrizve!"
 msgid "Entra"
 msgstr "Bejelentkezés"
 
+#: src/app/(training)/(home)/page.tsx
+msgid "Entra nella community"
+msgstr "Csatlakozzon a közösséghez"
+
 #: src/app/(training)/(terry)/task/terry/[name]/submissions/[id]/page.tsx
 #: src/app/(training)/task/[name]/submissions/[id]/page-client.tsx
 msgid "Errato"
@@ -583,10 +603,6 @@ msgstr "Fordítás eredménye:"
 #: src/app/(training)/task/[name]/submissions/[id]/page-client.tsx
 msgid "Esito:"
 msgstr "Eredmény:"
-
-#: src/app/(training)/(home)/page.tsx
-msgid "Esplora e padroneggia le principali tecniche algoritmiche selezionando i task per categoria. Sviluppa le tue competenze in programmazione dinamica, algoritmi su grafi e strutture dati avanzate."
-msgstr "Fedezd fel és sajátítsd el a fő algoritmikus technikákat a feladatok kategória szerinti kiválasztásával. Fejleszd készségeid a dinamikus programozásban, gráf algoritmusokban és fejlett adatszerkezetekben."
 
 #: src/app/(training)/task/[name]/submissions/[id]/files.tsx
 msgid "File"
@@ -683,7 +699,6 @@ msgstr "Fibonacci Játékok - Általános iskolák"
 msgid "Giochi di Fibonacci - Scuole secondarie"
 msgstr "Fibonacci Játékok - Középiskolák"
 
-#: src/app/(training)/(home)/page.tsx
 #: src/lib/algobadge.ts
 msgid "Grafi"
 msgstr "Gráfok"
@@ -695,10 +710,6 @@ msgstr "Gráf"
 #: src/lib/algobadge.ts
 msgid "Greedy, sorting e searching"
 msgstr "Mohó, rendezés és keresés"
-
-#: src/app/(training)/(home)/page.tsx
-msgid "Guarda i migliori programmatori della nostra comunità e vedi come ti posizioni nella classifica. Mettiti alla prova e sali fino in cima al podio risolvendo i problemi più difficili!"
-msgstr "Nézd meg a közösségünk legjobb programozóit, és lás, hol helyezkedik el a rangsorban. Kihívd magad, és érj fel a dobogó tetejére a legnehezebb problémák megoldásával!"
 
 #: src/app/(training)/navbar.tsx
 msgid "Guida alle OII"
@@ -757,7 +768,6 @@ msgstr "Vissza"
 msgid "Induzione e ricorsione"
 msgstr "Indukció és rekurzió"
 
-#: src/app/(training)/(home)/page.tsx
 #: src/app/fibonacci/page.tsx
 msgid "Inizia ad allenarti"
 msgstr "Kezdődjön az edzés"
@@ -831,12 +841,16 @@ msgid "L'email non può essere modificata"
 msgstr "Az e-mail cím nem módosítható"
 
 #: src/app/(training)/(home)/page.tsx
-msgid "La vasta scelta di problemi presenti nel sito ti permetterà di prepararti al meglio per ogni fase delle Olimpiadi, partendo dalla fase scolastica fino ad arrivare alla finale nazionale."
-msgstr "A weboldalon található széles körű problémaválaszték lehetővé teszi, hogy a lehető legjobban felkészüljön az Olimpia minden szakaszára, az iskolai válogatótól egészen az országos döntőig."
+msgid "La vasta scelta di problemi presenti nel sito ti permette di partire da quelli più facili fino ad arrivare a quelli più difficili: in questo modo migliorerai sempre più le tue abilità di programmazione e la tua capacità di analizzare ed affrontare problemi computazionali!"
+msgstr "Az oldalon található nagy számú feladat lehetővé teszi, hogy a legkönnyebbekkel kezdje, és a legnehezebbekig jusson el: így programozási készségei és a számítási problémák elemzésére és megoldására való képessége egyre jobban fejlődik!"
 
 #: src/app/(training)/(home)/page.tsx
 msgid "Leggi la wiki"
 msgstr "Olvassa el a wikit"
+
+#: src/app/(training)/(home)/page.tsx
+msgid "Leggi la wiki »"
+msgstr "Olvassa el a wikit »"
 
 #: src/app/(training)/task/[name]/layout.tsx
 msgid "Limite di memoria:"
@@ -918,6 +932,10 @@ msgstr "Dicséret"
 msgid "Metodo di autenticazione temporaneamente non disponibile"
 msgstr "Az azonosítási módszer átmenetileg nem érhető el"
 
+#: src/app/(training)/(home)/page.tsx
+msgid "Mettiti alla prova"
+msgstr "Tegye próbára magát"
+
 #: src/app/(training)/(home)/footer.tsx
 msgid "Ministero dell'Istruzione e del Merito"
 msgstr "Oktatási és Érdemi Minisztérium"
@@ -959,8 +977,8 @@ msgid "Nazionali e OIS"
 msgstr "Országos és OIS"
 
 #: src/app/(training)/(home)/page.tsx
-msgid "Nazionali, OIS e altre gare"
-msgstr "Országos, OIS és egyéb versenyek"
+msgid "Nel portale delle statistiche troverai informazioni sulle edizioni passate, tra cui come gli studenti che hanno partecipato prima di te si sono classificati, e quali di loro hanno gareggiato a livello internazionale."
+msgstr "A statisztikai portálon információkat talál a korábbi kiadásokról, többek között arról, hogyan szerepeltek az Ön előtt részt vevő versenyzők, és kik indultak nemzetközi szinten."
 
 #: src/app/fibonacci/page.tsx
 msgid "Nel sito ufficiale potrai trovare il regolamento, il calendario e le modalità di iscrizione."
@@ -1110,10 +1128,6 @@ msgstr "OTP lejárt"
 msgid "Ottieni input"
 msgstr "Bemenet generálása"
 
-#: src/app/(training)/(home)/page.tsx
-msgid "Padroneggia tutte le tecniche"
-msgstr "Sajátítsd el az összes technikát"
-
 #: src/app/(training)/(terry)/tasks/terry/[page]/page-client.tsx
 #: src/app/(training)/diari/[page]/page-client.tsx
 #: src/app/(training)/ranking/[page]/page.tsx
@@ -1183,6 +1197,10 @@ msgstr "Legújabb"
 msgid "Portale di allenamento dei Giochi di Fibonacci"
 msgstr "A Fibonacci Játékok edzőportálja"
 
+#: src/app/(training)/(home)/page.tsx
+msgid "Portale di allenamento delle Olimpiadi Italiane di Informatica"
+msgstr "Az Olasz Informatikai Olimpiák edzésportálja"
+
 #: src/app/(training)/user/[username]/progress-chart.tsx
 msgid "Posizione"
 msgstr "Helyezés"
@@ -1190,6 +1208,10 @@ msgstr "Helyezés"
 #: src/app/(training)/tasks/years/oii/table.tsx
 msgid "Pre-OII"
 msgstr "Pre-OII"
+
+#: src/app/(training)/(home)/page.tsx
+msgid "Presentati agli altri aspiranti olimpici nel forum della piattaforma, discuti dei problemi, risolvi tutti i tuoi dubbi su: costrutti di base del tuo linguaggio di programmazione, algoritmi e strutture dati di libreria, tecniche algoritmiche, e tanto altro!"
+msgstr "Mutatkozzon be a többi leendő olimpikonnak a platform fórumán, beszélje meg a feladatokat, és oszlassa el kétségeit az alábbi témákban: programozási nyelvének alapvető konstrukciói, könyvtári algoritmusok és adatszerkezetek, algoritmikus technikák és még sok más!"
 
 #: src/app/(training)/task/[name]/submit/batch.tsx
 msgid "Probabilmente hai sbagliato a selezionare il linguaggio, in caso contrario ti suggeriamo di smettere di usare Pascal e imparare un linguaggio più moderno."
@@ -1203,6 +1225,10 @@ msgstr "Feladatok"
 #: src/app/(training)/ranking/fastest/page.tsx
 msgid "Problemi con tempo migliore a pari merito"
 msgstr "Holtversenyes legjobb idejű feladatok"
+
+#: src/app/(training)/(home)/page.tsx
+msgid "Problemi delle territoriali »"
+msgstr "A területi forduló feladatai »"
 
 #: src/lib/algobadge.ts
 msgid "Problemi introduttivi"
@@ -1389,7 +1415,6 @@ msgstr "Válassza ki a régiót"
 msgid "Scegli la scuola"
 msgstr "Válassza ki az iskolát"
 
-#: src/app/(training)/(home)/page.tsx
 #: src/app/(training)/navbar.tsx
 #: src/app/(training)/tasks/events/page.tsx
 msgid "Scolastiche"
@@ -1412,6 +1437,10 @@ msgstr "Általános Iskolák"
 #: src/app/fibonacci/page.tsx
 msgid "Scuole Secondarie"
 msgstr "Középiskolák"
+
+#: src/app/(training)/settings/appearance/theme-selector.tsx
+msgid "Scuro"
+msgstr "Sötét"
 
 #: src/app/(training)/(home)/footer.tsx
 msgid "Segnalazioni bug"
@@ -1443,8 +1472,12 @@ msgid "Sessione scaduta"
 msgstr "A munkamenet lejárt"
 
 #: src/app/(training)/(home)/page.tsx
-msgid "Sfida i nostri campioni"
-msgstr "Kihívd bajnokainkat"
+msgid "Sfidati a risolvere i problemi che sono stati dati alle selezioni territoriali delle Olimpiadi Italiane di Informatica. Questo è un ottimo modo per testare le tue conoscenze!"
+msgstr "Próbálja ki magát az Olasz Informatikai Olimpiák területi válogatóin kitűzött feladatok megoldásával. Ez remek módja annak, hogy felmérje tudását!"
+
+#: src/app/(training)/settings/appearance/theme-selector.tsx
+msgid "Sistema"
+msgstr "Rendszer"
 
 #: src/app/(training)/(home)/footer.tsx
 msgid "Siti ufficiali"
@@ -1523,7 +1556,6 @@ msgstr "Statisztikák"
 msgid "Stato server"
 msgstr "Szerver állapot"
 
-#: src/app/(training)/(home)/page.tsx
 #: src/lib/algobadge.ts
 msgid "Strutture dati"
 msgstr "Adatstruktúrák"
@@ -1560,6 +1592,14 @@ msgstr "Címkék"
 msgid "Task non trovato"
 msgstr "A feladat nem található"
 
+#: src/app/(training)/settings/appearance/theme-selector.tsx
+msgid "Tema"
+msgstr "Téma"
+
+#: src/app/(training)/settings/appearance/actions.ts
+msgid "Tema non valido"
+msgstr "Érvénytelen téma"
+
 #: src/app/(training)/task/[name]/submissions/[id]/page-client.tsx
 msgid "Tempo"
 msgstr "Idő"
@@ -1572,7 +1612,6 @@ msgstr "Végrehajtási idő"
 msgid "Tempo impiegato dalla fase di compilazione che precede l'esecuzione. Non è vincolato dal limite di tempo del problema e non influenza il punteggio."
 msgstr "A végrehajtást megelőző fordítási fázisban eltöltött idő. Ez nincs korlátozva a feladat időkorlátja által, és nem befolyásolja a pontszámot."
 
-#: src/app/(training)/(home)/page.tsx
 #: src/app/(training)/navbar.tsx
 #: src/app/(training)/tasks/years/oii/table.tsx
 #: src/app/algobadge/(categories)/navbar.tsx
@@ -1651,10 +1690,6 @@ msgstr "A TOTP nincs engedélyezve"
 msgid "Traduzioni:"
 msgstr "Fordítások:"
 
-#: src/app/(training)/(home)/page.tsx
-msgid "Tutte le categorie"
-msgstr "Összes kategória"
-
 #: src/app/algobadge/bulk/table.tsx
 msgid "Username"
 msgstr "Felhasználónév"
@@ -1663,7 +1698,7 @@ msgstr "Felhasználónév"
 msgid "Username / email"
 msgstr "Felhasználónév / e-mail"
 
-#: src/app/signup/_steps/actions.ts
+#: src/lib/api/auth.ts
 #: src/lib/auth/errors.ts
 msgid "Username non disponibile"
 msgstr "A felhasználónév már foglalt"
@@ -1707,6 +1742,7 @@ msgstr "A felhasználó már létezik"
 
 #: src/app/(training)/(email-callback)/delete-account/actions.ts
 #: src/app/(training)/guidelines/actions.ts
+#: src/app/(training)/settings/appearance/actions.ts
 #: src/app/(training)/settings/delete/actions.ts
 #: src/app/(training)/settings/password/actions.ts
 #: src/app/(training)/settings/profile/actions.ts
@@ -1737,9 +1773,17 @@ msgstr "Menjen a feladatokhoz"
 msgid "Vecchia password"
 msgstr "Régi jelszó"
 
+#: src/app/(training)/settings/appearance/theme-selector.tsx
+msgid "Vecchio tema"
+msgstr "Régi téma"
+
 #: src/app/signup/page.tsx
 msgid "Verifica email"
 msgstr "E-mail ellenőrzése"
+
+#: src/app/(training)/(home)/page.tsx
+msgid "Visita il forum »"
+msgstr "Látogassa meg a fórumot »"
 
 #: src/app/(training)/(terry)/task/terry/[name]/tabs.tsx
 #: src/app/(training)/task/[name]/tabs.tsx
@@ -1751,6 +1795,5 @@ msgid "Voglio cancellare il mio account"
 msgstr "Törölni szeretném a fiókomat"
 
 #: src/app/(training)/(home)/footer.tsx
-#: src/app/(training)/(home)/page.tsx
 msgid "Wiki"
 msgstr "Wiki"

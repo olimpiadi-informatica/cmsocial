@@ -6,7 +6,7 @@ import * as monaco from "monaco-editor-core";
 import { createHighlighter } from "shiki";
 
 import type { Language } from "~/lib/language";
-import { useTheme } from "~/lib/theme";
+import { getResolvedTheme, useTheme } from "~/lib/theme-client";
 
 const highlighter = await createHighlighter({
   themes: ["github-light", "github-dark"],
@@ -39,9 +39,7 @@ export default function Editor({ language, languages, file, onChange }: Props) {
     }
     shikiToMonaco(highlighter, monaco);
 
-    const theme = window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "github-dark"
-      : "github-light";
+    const theme = getResolvedTheme() === "dark" ? "github-dark" : "github-light";
     monaco.editor.setTheme(theme);
   }, [languages]);
 
@@ -50,9 +48,7 @@ export default function Editor({ language, languages, file, onChange }: Props) {
 
   const model = useRef<monaco.editor.ITextModel | null>(null);
   useEffect(() => {
-    const defaultTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "github-dark"
-      : "github-light";
+    const defaultTheme = getResolvedTheme() === "dark" ? "github-dark" : "github-light";
 
     const container = document.getElementById(id)!;
 

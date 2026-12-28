@@ -1,19 +1,13 @@
-import { useEffect, useState } from "react";
+export const themes = ["system", "light", "dark", "legacy"] as const;
 
-export function useTheme() {
-  const [theme, setTheme] = useState<"light" | "dark">();
+export type Theme = (typeof themes)[number];
 
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    setTheme(media.matches ? "dark" : "light");
+export const defaultTheme: Theme = "system";
 
-    media.addEventListener("change", updateTheme);
-    return () => media.removeEventListener("change", updateTheme);
+export function isTheme(value: unknown): value is Theme {
+  return typeof value === "string" && (themes as readonly string[]).includes(value);
+}
 
-    function updateTheme(e: MediaQueryListEvent) {
-      setTheme(e.matches ? "dark" : "light");
-    }
-  }, []);
-
-  return theme;
+export function getTheme(value?: string | null): Theme {
+  return isTheme(value) ? value : defaultTheme;
 }

@@ -18,15 +18,17 @@
   @apply cursor-pointer font-semibold select-none;
 }
 
-@media (prefers-color-scheme: dark) {
-  .statement :global(.shiki),
-  .statement :global(.shiki span) {
-    color: var(--shiki-dark) !important;
-    background-color: var(--shiki-dark-bg) !important;
-    font-style: var(--shiki-dark-font-style) !important;
-    font-weight: var(--shiki-dark-font-weight) !important;
-    text-decoration: var(--shiki-dark-text-decoration) !important;
-  }
+:global(html[data-theme="light"]) .statement :global(.shiki),
+:global(html[data-theme="light"]) .statement :global(.shiki span),
+:global(html[data-theme="legacy"]) .statement :global(.shiki),
+:global(html[data-theme="legacy"]) .statement :global(.shiki span),
+:global(html[data-theme="system"]) .statement :global(.shiki),
+:global(html[data-theme="system"]) .statement :global(.shiki span) {
+  color: var(--shiki-light, #24292e) !important;
+  background-color: var(--shiki-light-bg, #fff) !important;
+  font-style: var(--shiki-light-font-style) !important;
+  font-weight: var(--shiki-light-font-weight) !important;
+  text-decoration: var(--shiki-light-text-decoration) !important;
 }
 
 :global(html[data-theme="dark"]) .statement :global(.shiki),
@@ -38,8 +40,13 @@
   text-decoration: var(--shiki-dark-text-decoration) !important;
 }
 
-:global(html[data-theme="light"]) .statement :global(.shiki),
-:global(html[data-theme="light"]) .statement :global(.shiki span) {
-  color: var(--shiki-light, #24292e) !important;
-  background-color: var(--shiki-light-bg, #fff) !important;
+@media (prefers-color-scheme: dark) {
+  :global(html[data-theme="system"]) .statement :global(.shiki),
+  :global(html[data-theme="system"]) .statement :global(.shiki span) {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+    font-style: var(--shiki-dark-font-style) !important;
+    font-weight: var(--shiki-dark-font-weight) !important;
+    text-decoration: var(--shiki-dark-text-decoration) !important;
+  }
 }

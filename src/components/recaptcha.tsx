@@ -4,7 +4,7 @@ import { forwardRef, type Ref } from "react";
 
 import ReCaptchaWidget, { type ReCAPTCHA } from "react-google-recaptcha";
 
-import { useTheme } from "~/lib/theme";
+import { useTheme } from "~/lib/theme-client";
 
 export type ReCaptchaInner = ReCAPTCHA;
 export type ReCaptchaProps = { captchaKey: string };
