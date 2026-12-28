@@ -13,6 +13,7 @@ import { loadLocale } from "~/lib/locale";
 import { getSessionUser, hasPermission } from "~/lib/user";
 
 import { ActivityGraph } from "./activity-graph";
+import { DeleteUserButton } from "./delete";
 import { ImpersonateButton } from "./impersonate";
 import { Progress } from "./progress";
 import { Stats } from "./stats";
@@ -68,9 +69,10 @@ export default async function Page({ params }: Props) {
   const user = await getUser(username);
   if (!user) notFound();
 
-  const [me, canImpersonate, school] = await Promise.all([
+  const [me, canImpersonate, canDelete, school] = await Promise.all([
     getSessionUser(),
     hasPermission("user", "impersonate"),
+    hasPermission("user", "delete"),
     getSchool(user.institute).catch(() => undefined),
   ]);
 
@@ -104,11 +106,14 @@ export default async function Page({ params }: Props) {
               <DateTime date={user.registrationTime} dateStyle="long" timeStyle="hidden" />
             </Trans>
           </div>
-          {canImpersonate && !me?.impersonatedBy && user.username !== me?.username && (
-            <div className="mt-auto">
-              <ImpersonateButton user={user} />
-            </div>
-          )}
+          {(canImpersonate || canDelete) &&
+            !me?.impersonatedBy &&
+            user.username !== me?.username && (
+              <div className="mt-auto flex flex-wrap gap-2">
+                {canImpersonate && <ImpersonateButton user={user} />}
+                {canDelete && <DeleteUserButton userId={user.id} />}
+              </div>
+            )}
         </CardBody>
       </Card>
       <Card>

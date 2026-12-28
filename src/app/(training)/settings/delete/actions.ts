@@ -18,14 +18,21 @@ export async function deleteUser(): Promise<MessageDescriptor | undefined> {
 
   logger.info("Request to delete user", { user });
 
+  const requestHeaders = await headers();
   try {
-    await auth.api.deleteUser({ headers: await headers(), body: {} });
+    await auth.api.deleteUser({ headers: requestHeaders, body: {} });
   } catch (err) {
     return getAuthError(err);
   }
 
   revalidatePath("/", "layout");
-  const messageId =
-    msg`Controlla la tua casella di posta per completare l'eliminazione dell'account.`.id;
+
+  const session = await auth.api.getSession({
+    headers: requestHeaders,
+    query: { disableCookieCache: true },
+  });
+  const messageId = session
+    ? msg`Controlla la tua casella di posta per completare l'eliminazione dell'account.`.id
+    : msg`Account eliminato con successo!`.id;
   redirect(`/?notify=${encodeURIComponent(messageId)}`);
 }

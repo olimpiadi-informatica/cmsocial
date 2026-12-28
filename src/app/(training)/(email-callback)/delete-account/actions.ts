@@ -6,10 +6,8 @@ import { redirect } from "next/navigation";
 import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 
-import { deleteTerryUser, deleteUser } from "~/lib/api/auth";
 import { auth } from "~/lib/auth";
 import { getAuthError } from "~/lib/auth/errors";
-import { deleteForumUser } from "~/lib/forum/admin";
 import { logger } from "~/lib/logger";
 import { getSessionUser } from "~/lib/user";
 
@@ -28,15 +26,6 @@ export async function deleteAccount(token: string | null): Promise<MessageDescri
     });
   } catch (err) {
     return getAuthError(err);
-  }
-
-  const results = await Promise.allSettled([
-    deleteUser(user.cmsId),
-    deleteTerryUser(user.username),
-    deleteForumUser(user.username),
-  ]);
-  for (const r of results) {
-    if (r.status === "rejected") logger.error("Error deleting user", r.reason);
   }
 
   const messageId = msg`Account eliminato con successo!`.id;

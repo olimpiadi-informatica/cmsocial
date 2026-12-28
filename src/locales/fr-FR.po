@@ -79,6 +79,7 @@ msgstr "Connectez-vous pour soumettre des solutions"
 msgid "Accedi per vedere le tue sottoposizioni"
 msgstr "Connectez-vous pour voir vos soumissions"
 
+#: src/app/(training)/user/[username]/actions.ts
 #: src/lib/auth/errors.ts
 msgid "Accesso negato"
 msgstr "Accès refusé"
@@ -105,6 +106,8 @@ msgid "Account collegato con successo!"
 msgstr "Compte lié avec succès !"
 
 #: src/app/(training)/(email-callback)/delete-account/actions.ts
+#: src/app/(training)/settings/delete/actions.ts
+#: src/app/(training)/user/[username]/actions.ts
 msgid "Account eliminato con successo!"
 msgstr "Compte supprimé avec succès !"
 
@@ -220,6 +223,7 @@ msgid "Attenzione:"
 msgstr "Attention :"
 
 #: src/app/(training)/settings/delete/page.tsx
+#: src/app/(training)/user/[username]/delete.tsx
 msgid "Attenzione! Questa azione è irreversibile."
 msgstr "Attention ! Cette action est irréversible."
 
@@ -478,10 +482,12 @@ msgstr "Éditeur de graphes"
 
 #: src/app/(training)/(email-callback)/delete-account/page-client.tsx
 #: src/app/(training)/settings/delete/page.tsx
+#: src/app/(training)/user/[username]/delete.tsx
 msgid "Elimina account"
 msgstr "Supprimer le compte"
 
 #: src/app/(training)/settings/delete/page.tsx
+#: src/app/(training)/user/[username]/delete.tsx
 msgid "Eliminazione account"
 msgstr "Suppression du compte"
 
@@ -655,6 +661,7 @@ msgid "Foto profilo di {0}"
 msgstr "Photo de profil de {0}"
 
 #: src/app/(training)/settings/delete/page.tsx
+#: src/app/(training)/user/[username]/delete.tsx
 msgid "Frase di conferma"
 msgstr "Phrase de confirmation"
 
@@ -793,6 +800,7 @@ msgid "Inserisci il tuo nome e cognome e scegli un username"
 msgstr "Entrez votre nom et prénom et choisissez un nom d'utilisateur"
 
 #: src/app/(training)/settings/delete/page.tsx
+#: src/app/(training)/user/[username]/delete.tsx
 msgid "Inserisci la frase di conferma"
 msgstr "Entrez la phrase de confirmation"
 
@@ -1169,6 +1177,7 @@ msgid "Password troppo lunga"
 msgstr "Mot de passe trop long"
 
 #: src/app/(training)/settings/delete/page.tsx
+#: src/app/(training)/user/[username]/delete.tsx
 msgid "Per continuare, inserisci la frase di conferma:"
 msgstr "Pour continuer, entrez la phrase de confirmation :"
 
@@ -1747,12 +1756,14 @@ msgstr "Utilisateur déjà existant"
 #: src/app/(training)/settings/password/actions.ts
 #: src/app/(training)/settings/profile/actions.ts
 #: src/app/(training)/settings/school/actions.ts
+#: src/app/(training)/user/[username]/actions.ts
 #: src/app/signup/_steps/actions.ts
 #: src/lib/api/submit-terry.ts
 #: src/lib/api/submit.ts
 msgid "Utente non autenticato"
 msgstr "Utilisateur non authentifié"
 
+#: src/app/(training)/user/[username]/actions.ts
 #: src/lib/auth/errors.ts
 msgid "Utente non trovato"
 msgstr "Utilisateur non trouvé"
@@ -1793,6 +1804,10 @@ msgstr "Afficher la solution"
 #: src/app/(training)/settings/delete/page.tsx
 msgid "Voglio cancellare il mio account"
 msgstr "Je veux supprimer mon compte"
+
+#: src/app/(training)/user/[username]/delete.tsx
+msgid "Voglio cancellare questo account"
+msgstr "Je veux supprimer ce compte"
 
 #: src/app/(training)/(home)/footer.tsx
 msgid "Wiki"

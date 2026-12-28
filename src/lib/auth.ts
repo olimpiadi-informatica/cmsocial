@@ -13,6 +13,7 @@ import { ac, roles } from "./auth/permissions";
 import { cmsDb } from "./db";
 import * as schema from "./db/schema-auth";
 import { sendDeleteAccountVerification, sendResetPassword, sendVerificationEmail } from "./email";
+import { afterDeleteUser } from "./user-deletion";
 
 export const auth = betterAuth({
   baseURL:
@@ -65,6 +66,7 @@ export const auth = betterAuth({
     deleteUser: {
       enabled: true,
       sendDeleteAccountVerification,
+      afterDelete: afterDeleteUser,
     },
     additionalFields: userExtraFields,
   },
