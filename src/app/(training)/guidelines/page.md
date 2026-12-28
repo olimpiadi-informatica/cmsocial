@@ -5,6 +5,7 @@ L'obiettivo principale di _training.olinfo.it_ è permetterti di migliorare le t
 ### 1. Uso dell'Intelligenza Artificiale (AI)
 
 L'AI è un ottimo strumento di apprendimento, ma il suo utilizzo improprio vanifica lo scopo degli allenamenti.
+
 - **Cosa è consentito (e utile):** Puoi usare l'AI come "tutor personale". È assolutamente permesso farsi aiutare per fare **debugging** del proprio codice, per capire perché una soluzione va in _Time Limit Exceeded_ (TLE) o per farsi spiegare concetti teorici, strutture dati e algoritmi (es. _"Come funziona l'algoritmo di Dijkstra?"_).
 - **Cosa è fortemente sconsigliato:** Farsi generare interamente la soluzione di un problema dall'AI per poi sottoporla sulla piattaforma. Questo non ti aiuta a imparare.
 

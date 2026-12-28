@@ -80,7 +80,14 @@ async function writeLog(
   message: string,
   data?: any,
 ) {
-  if (!logging) return;
+  if (!logging) {
+    if (severity === "WARNING" || severity === "ERROR") {
+      const method = severity === "ERROR" ? console.error : console.warn;
+      const payload = serializeError(isErrorLike(data) ? { error: data } : data);
+      method(`[${severity}] ${message}`, payload);
+    }
+    return;
+  }
 
   const trace = headerList?.get("x-trace");
 
