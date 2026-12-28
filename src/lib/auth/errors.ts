@@ -39,6 +39,7 @@ export const authErrors: Record<keyof typeof auth.$ERROR_CODES | string, Message
   INVALID_USERNAME: msg`Username non valido`,
   INVALID_USERNAME_OR_PASSWORD: msg`Username o password non validi`,
   LINKED_ACCOUNT_ALREADY_EXISTS: msg`Account già collegato`,
+  MISSING_RESPONSE: msg`Captcha non valido`,
   OAUTH_CODE_VERIFICATION_FAILED: msg`Autenticazione fallita`,
   OTP_HAS_EXPIRED: msg`OTP scaduto`,
   OTP_NOT_ENABLED: msg`OTP non abilitato`,
@@ -68,6 +69,7 @@ export const authErrors: Record<keyof typeof auth.$ERROR_CODES | string, Message
   USER_EMAIL_NOT_FOUND: msg`Email non trovata`,
   USER_NOT_FOUND: msg`Utente non trovato`,
   VALIDATION_ERROR: msg`Dati non validi`,
+  VERIFICATION_FAILED: msg`Captcha non valido`,
 };
 
 export const commonErrors: (keyof typeof authErrors)[] = [

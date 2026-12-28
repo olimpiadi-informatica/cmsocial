@@ -65,11 +65,18 @@ export function Navbar() {
             </Link>
           </NavbarMenuItem>
         </NavbarSubmenu>
-        <NavbarMenuItem>
-          <Link href="/ranking/1">
-            <Trans>Classifica</Trans>
-          </Link>
-        </NavbarMenuItem>
+        <NavbarSubmenu title={t`Classifiche`}>
+          <NavbarMenuItem>
+            <Link href="/ranking/1">
+              <Trans>Punteggio</Trans>
+            </Link>
+          </NavbarMenuItem>
+          <NavbarMenuItem>
+            <Link href="/ranking/fastest/1">
+              <Trans>Soluzioni più veloci</Trans>
+            </Link>
+          </NavbarMenuItem>
+        </NavbarSubmenu>
         <NavbarSubmenu title={t`Materiale didattico`}>
           <NavbarMenuItem>
             <Link href="/guida">

@@ -3,10 +3,13 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { Trans, useLingui } from "@lingui/react/macro";
-import { Avatar, Card, CardBody } from "@olinfo/react-components";
+import { Avatar, Card, CardBody, Tabs } from "@olinfo/react-components";
+import clsx from "clsx";
 
 import { DateTime } from "~/components/date";
 import { H1 } from "~/components/header";
+import { Link } from "~/components/link";
+import { getUserBestTimes } from "~/lib/api/best-times";
 import { getSchool } from "~/lib/api/location";
 import { getUser } from "~/lib/api/user";
 import { loadLocale } from "~/lib/locale";
@@ -16,14 +19,19 @@ import { ActivityGraph } from "./activity-graph";
 import { DeleteUserButton } from "./delete";
 import { ImpersonateButton } from "./impersonate";
 import { Progress } from "./progress";
+import { ScrollTo } from "./scroll-to";
 import { Stats } from "./stats";
-import { TaskScores } from "./task-scores";
+import { BestTimeScores, TaskScores } from "./task-scores";
 
-type Props = {
+type MetadataProps = {
   params: Promise<{ username: string }>;
 };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+type Props = MetadataProps & {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+
+export async function generateMetadata({ params }: MetadataProps): Promise<Metadata> {
   const { username } = await params;
 
   const user = await getUser(username);
@@ -61,20 +69,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function Page({ params }: Props) {
+export default async function Page({ params, searchParams }: Props) {
   const { username } = await params;
+  const { tab } = await searchParams;
   await loadLocale();
   const { t } = useLingui();
 
   const user = await getUser(username);
   if (!user) notFound();
 
-  const [me, canImpersonate, canDelete, school] = await Promise.all([
+  const [me, canImpersonate, canDelete, school, bestTimeTasks] = await Promise.all([
     getSessionUser(),
     hasPermission("user", "impersonate"),
     hasPermission("user", "delete"),
     getSchool(user.institute).catch(() => undefined),
+    getUserBestTimes(user.cmsId),
   ]);
+
+  const hasBestTimes = bestTimeTasks.length > 0;
+  const showBestTimes = hasBestTimes && tab === "fastest-time";
 
   return (
     <div className="flex flex-col gap-4">
@@ -134,10 +147,31 @@ export default async function Page({ params }: Props) {
         </CardBody>
       </Card>
       <Card>
-        <CardBody title={t`Problemi risolti`}>
-          <TaskScores user={user} />
-        </CardBody>
+        <div id="problems" className="scroll-mt-16">
+          <CardBody title={t`Problemi`}>
+            {hasBestTimes && (
+              <Tabs>
+                <Link
+                  role="tab"
+                  className={clsx("tab", !showBestTimes && "tab-active")}
+                  href={`/user/${user.username}`}
+                  scroll={false}>
+                  <Trans>Problemi risolti</Trans>
+                </Link>
+                <Link
+                  role="tab"
+                  className={clsx("tab", showBestTimes && "tab-active")}
+                  href={`/user/${user.username}?tab=fastest-time`}
+                  scroll={false}>
+                  <Trans>Problemi risolti con miglior tempo</Trans>
+                </Link>
+              </Tabs>
+            )}
+            {showBestTimes ? <BestTimeScores tasks={bestTimeTasks} /> : <TaskScores user={user} />}
+          </CardBody>
+        </div>
       </Card>
+      {tab && <ScrollTo id="problems" />}
     </div>
   );
 }

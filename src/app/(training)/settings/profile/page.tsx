@@ -32,7 +32,7 @@ export default function Page() {
   };
 
   return (
-    <div className="flex flex-col gap-8 w-full max-w-sm mx-auto md:max-w-xl">
+    <div className="flex flex-col gap-8 w-full max-w-sm mx-auto lg:max-w-xl">
       <Form onSubmit={submitProfile} className="lg:max-w-none lg:grid lg:grid-cols-2 lg:gap-x-4">
         <H2 className="lg:col-span-2">
           <Trans>Modifica profilo</Trans>

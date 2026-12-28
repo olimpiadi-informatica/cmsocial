@@ -83,13 +83,11 @@ html[data-theme="legacy"] .bg-base-300\/85 {
     0 1px 5px rgba(0, 0, 0, 0.75);
   backdrop-filter: none;
   min-height: 50px;
-  height: 50px;
   padding: 0;
 }
 
 html[data-theme="legacy"] .bg-base-300\/85 > div {
-  height: 100%;
-  min-height: 0;
+  grid-template-rows: minmax(50px, auto) auto;
   padding: 0 15px;
 }
 
@@ -106,35 +104,6 @@ html[data-theme="legacy"] .bg-base-300\/85 .dropdown > .dropdown-content {
 html[data-theme="legacy"] .bg-base-300\/85 .avatar {
   height: 32px;
   max-height: none;
-}
-
-html[data-theme="legacy"] .bg-base-300\/85 ul.menu:not(.dropdown-content) {
-  height: 50px;
-  align-items: stretch;
-  padding: 0;
-}
-
-html[data-theme="legacy"] .bg-base-300\/85 ul.menu:not(.dropdown-content) > li {
-  display: flex;
-  align-items: center;
-  height: 50px;
-}
-
-html[data-theme="legacy"] .bg-base-300\/85 ul.menu:not(.dropdown-content) > li > :not(ul) {
-  display: flex;
-  align-items: center;
-  height: 50px;
-}
-
-html[data-theme="legacy"] .bg-base-300\/85 .menu li > a,
-html[data-theme="legacy"] .bg-base-300\/85 .menu li > details > summary {
-  display: flex;
-  align-items: center;
-  min-height: 50px;
-  height: 50px;
-  padding: 0 15px;
-  font-size: 14px;
-  line-height: 20px;
 }
 
 html[data-theme="legacy"] .bg-base-300\/85 .dropdown-content li > :is(a, button) {
@@ -164,7 +133,8 @@ html[data-theme="legacy"] .bg-base-300\/85 .menu li > button {
 }
 
 html[data-theme="legacy"] .bg-base-300\/85 .menu li > a:hover,
-html[data-theme="legacy"] .bg-base-300\/85 .menu li > button:hover {
+html[data-theme="legacy"] .bg-base-300\/85 .menu li > button:hover,
+html[data-theme="legacy"] .bg-base-300\/85 .menu li > .menu-dropdown-toggle:hover {
   background-color: #101010;
   color: #fff;
 }
@@ -188,6 +158,47 @@ html[data-theme="legacy"] .bg-base-300\/85 .dropdown-content button:hover,
 html[data-theme="legacy"] .bg-base-300\/85 .dropdown-content .active {
   background-color: #080808;
   color: #fff;
+}
+
+@media (min-width: 768px) {
+  html[data-theme="legacy"] .bg-base-300\/85 {
+    height: 50px;
+  }
+
+  html[data-theme="legacy"] .bg-base-300\/85 > div {
+    grid-template-rows: minmax(0, 1fr);
+    height: 100%;
+    min-height: 0;
+  }
+
+  html[data-theme="legacy"] .bg-base-300\/85 ul.menu:not(.dropdown-content) {
+    height: 50px;
+    align-items: stretch;
+    padding: 0;
+  }
+
+  html[data-theme="legacy"] .bg-base-300\/85 ul.menu:not(.dropdown-content) > li {
+    display: flex;
+    align-items: center;
+    height: 50px;
+  }
+
+  html[data-theme="legacy"] .bg-base-300\/85 ul.menu:not(.dropdown-content) > li > :not(ul) {
+    display: flex;
+    align-items: center;
+    height: 50px;
+  }
+
+  html[data-theme="legacy"] .bg-base-300\/85 .menu li > a,
+  html[data-theme="legacy"] .bg-base-300\/85 .menu li > details > summary {
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+    height: 50px;
+    padding: 0 15px;
+    font-size: 14px;
+    line-height: 20px;
+  }
 }
 
 /* Buttons */
@@ -380,7 +391,9 @@ html[data-theme="legacy"] .menu.rounded-box.bg-base-200 > li + li {
   border-top: 1px solid #ddd;
 }
 
-html[data-theme="legacy"] .menu.rounded-box.bg-base-200 :where(li > a, li > button) {
+html[data-theme="legacy"]
+  .menu.rounded-box.bg-base-200
+  :where(li > a, li > button, li > details > summary) {
   border-radius: 0;
   padding: 14px 15px;
   font-size: 14px;
@@ -388,7 +401,9 @@ html[data-theme="legacy"] .menu.rounded-box.bg-base-200 :where(li > a, li > butt
   color: #333;
 }
 
-html[data-theme="legacy"] .menu.rounded-box.bg-base-200 :where(li > a, li > button):hover {
+html[data-theme="legacy"]
+  .menu.rounded-box.bg-base-200
+  :where(li > a, li > button, li > details > summary):hover {
   background-color: #f5f5f5;
   color: #333;
 }

@@ -22,7 +22,7 @@ export default async function Page() {
   const hasPasswordAccount = providers.includes("credential");
 
   return (
-    <div className="flex flex-col gap-8 w-full max-w-sm mx-auto md:max-w-xl">
+    <div className="flex flex-col gap-8 w-full max-w-sm mx-auto lg:max-w-xl">
       <H2>
         <Trans>Gestione account</Trans>
       </H2>

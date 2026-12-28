@@ -21,10 +21,6 @@ msgstr "(nombre de usuario inválido)"
 msgid "{num} categorie"
 msgstr "{num} categorías"
 
-#: src/app/(training)/ranking/fastest/page.tsx
-msgid "{tiedCount} utenti"
-msgstr "{tiedCount} usuarios"
-
 #: src/app/(training)/task/[name]/submit/batch.tsx
 msgid "<0>L'invio di soluzioni ufficiali è proibito dalle <1>linee guida</1>.</0>"
 msgstr "<0>El envío de soluciones oficiales está prohibido por las <1>directrices</1>.</0>"
@@ -32,6 +28,10 @@ msgstr "<0>El envío de soluciones oficiales está prohibido por las <1>directri
 #: src/app/(training)/task/[name]/submissions/[id]/page-client.tsx
 msgid "<0>Memoria utilizzata</0>:"
 msgstr "<0>Memoria utilizada</0>:"
+
+#: src/app/(training)/(home)/page.tsx
+msgid "<0>Portale di allenamento delle</0> <1>Olimpiadi Italiane di Informatica</1>"
+msgstr "<0>Portal de entrenamiento de las</0> <1>Olimpiadas Italianas de Informática</1>"
 
 #: src/app/(training)/task/[name]/submissions/[id]/page-client.tsx
 msgid "<0>Tempo di compilazione</0>:"
@@ -55,11 +55,11 @@ msgstr "Iniciar sesión"
 msgid "Accedi / Registrati"
 msgstr "Iniciar sesión / Registrarse"
 
-#: src/app/(training)/(home)/page.tsx
+#: src/app/(training)/(home)/legacy-home.tsx
 msgid "Accedi alle statistiche"
 msgstr "Consulta las estadísticas"
 
-#: src/app/(training)/(home)/page.tsx
+#: src/app/(training)/(home)/legacy-home.tsx
 msgid "Accedi alle statistiche »"
 msgstr "Consulta las estadísticas »"
 
@@ -152,11 +152,12 @@ msgstr "Añadir etiqueta {0}"
 msgid "Aiuto"
 msgstr "Ayuda"
 
+#: src/app/(training)/(home)/page.tsx
 #: src/app/(training)/navbar.tsx
 msgid "Algobadge"
 msgstr "Algobadge"
 
-#: src/app/(training)/(home)/page.tsx
+#: src/app/(training)/(home)/legacy-home.tsx
 msgid "Algobadge »"
 msgstr "Algobadge »"
 
@@ -199,7 +200,7 @@ msgstr "Abrir Gmail"
 msgid "Archi del grafo"
 msgstr "Arcos del grafo"
 
-#: src/app/(training)/(home)/page.tsx
+#: src/app/(training)/(home)/legacy-home.tsx
 msgid "Archivio dei problemi »"
 msgstr "Archivo de problemas »"
 
@@ -242,6 +243,7 @@ msgstr "Insignia"
 msgid "Benvenuto nella piattaforma ufficiale di allenamento dei Giochi di Fibonacci!"
 msgstr "¡Bienvenido a la plataforma oficial de entrenamiento de los Juegos de Fibonacci!"
 
+#: src/app/(training)/(home)/legacy-home.tsx
 #: src/app/(training)/(home)/page.tsx
 msgid "Benvenuto nella piattaforma ufficiale di allenamento per le OII! Qui avrai accesso a numerosi problemi ai quali potrai inviare delle soluzioni scritte in un linguaggio di programmazione a tua scelta."
 msgstr "¡Bienvenido a la plataforma oficial de entrenamiento para las OII! Aquí tendrás acceso a numerosos problemas a los que podrás enviar soluciones escritas en un lenguaje de programación de tu elección."
@@ -283,6 +285,7 @@ msgstr "Eliminar cuenta"
 #: src/app/(training)/settings/account/actions.ts
 #: src/app/(training)/settings/delete/actions.ts
 #: src/app/signup/_steps/actions.ts
+#: src/lib/auth/errors.ts
 msgid "Captcha non valido"
 msgstr "Captcha inválido"
 
@@ -308,8 +311,8 @@ msgid "Chiaro"
 msgstr "Claro"
 
 #: src/app/(training)/navbar.tsx
-msgid "Classifica"
-msgstr "Clasificación"
+msgid "Classifiche"
+msgstr "Clasificaciones"
 
 #: src/app/(training)/(home)/footer.tsx
 msgid "Classifiche OII"
@@ -368,9 +371,13 @@ msgstr "Compilando"
 msgid "Comune"
 msgstr "Municipio"
 
-#: src/app/(training)/(home)/page.tsx
+#: src/app/(training)/(home)/legacy-home.tsx
 msgid "Con algobadge ti guideremo attraverso una selezione accurata di task da risolvere, ordinati per difficoltà crescente, che ti permetteranno di esplorare nuove tecniche algoritmiche in modo graduale ed efficace."
 msgstr "Con Algobadge te guiaremos a través de una cuidadosa selección de problemas para resolver, ordenados por dificultad creciente, que te permitirán explorar nuevas técnicas algorítmicas de forma gradual y eficaz."
+
+#: src/app/(training)/(home)/page.tsx
+msgid "Con Algobadge ti guideremo attraverso una selezione di task, ordinati per difficoltà, che ti permetteranno di esplorare nuove tecniche algoritmiche in modo graduale."
+msgstr "Con Algobadge te guiaremos a través de una selección de tareas, ordenadas por dificultad, que te permitirán explorar nuevas técnicas algorítmicas gradualmente."
 
 #: src/app/(training)/(email-callback)/delete-account/page-client.tsx
 msgid "Conferma"
@@ -537,7 +544,7 @@ msgstr "¡Correo electrónico verificado con éxito!"
 msgid "Entra"
 msgstr "Entrar"
 
-#: src/app/(training)/(home)/page.tsx
+#: src/app/(training)/(home)/legacy-home.tsx
 msgid "Entra nella community"
 msgstr "Únete a la comunidad"
 
@@ -618,6 +625,10 @@ msgstr "Resultado de la compilación:"
 #: src/app/(training)/task/[name]/submissions/[id]/page-client.tsx
 msgid "Esito:"
 msgstr "Resultado:"
+
+#: src/app/(training)/(home)/page.tsx
+msgid "Esplora e padroneggia le principali tecniche algoritmiche selezionando i task per categoria. Sviluppa le tue competenze in programmazione dinamica, algoritmi su grafi e strutture dati avanzate."
+msgstr "Explora y domina las principales técnicas algorítmicas seleccionando tareas por categoría. Desarrolla tus habilidades en programación dinámica, algoritmos de grafos y estructuras de datos avanzadas."
 
 #: src/app/(training)/task/[name]/submissions/[id]/files.tsx
 msgid "File"
@@ -720,6 +731,7 @@ msgstr "Juegos de Fibonacci - Escuelas primarias"
 msgid "Giochi di Fibonacci - Scuole secondarie"
 msgstr "Juegos de Fibonacci - Escuelas secundarias"
 
+#: src/app/(training)/(home)/page.tsx
 #: src/lib/algobadge.ts
 msgid "Grafi"
 msgstr "Grafos"
@@ -731,6 +743,10 @@ msgstr "Grafo"
 #: src/lib/algobadge.ts
 msgid "Greedy, sorting e searching"
 msgstr "Greedy, ordenamiento y búsqueda"
+
+#: src/app/(training)/(home)/page.tsx
+msgid "Guarda i migliori programmatori della nostra comunità e vedi come ti posizioni nella classifica. Mettiti alla prova e sali fino in cima al podio risolvendo i problemi più difficili!"
+msgstr "Mira a los mejores programadores de nuestra comunidad y ve dónde te posicionas en la clasificación. Desafíate a ti mismo y sube hasta la cima del podio resolviendo los problemas más difíciles!"
 
 #: src/app/(training)/navbar.tsx
 msgid "Guida alle OII"
@@ -760,6 +776,7 @@ msgstr "ID"
 msgid "ID token non supportato"
 msgstr "Token de ID no soportado"
 
+#: src/app/(training)/(home)/legacy-home.tsx
 #: src/app/(training)/(home)/page.tsx
 msgid "Impara gradualmente"
 msgstr "Aprende gradualmente"
@@ -789,6 +806,7 @@ msgstr "Atrás"
 msgid "Induzione e ricorsione"
 msgstr "Inducción y recursión"
 
+#: src/app/(training)/(home)/page.tsx
 #: src/app/fibonacci/page.tsx
 msgid "Inizia ad allenarti"
 msgstr "Empieza a entrenar"
@@ -862,15 +880,20 @@ msgstr "El correo electrónico no coincide con el de la cuenta"
 msgid "L'email non può essere modificata"
 msgstr "El correo electrónico no se puede modificar"
 
-#: src/app/(training)/(home)/page.tsx
+#: src/app/(training)/(home)/legacy-home.tsx
 msgid "La vasta scelta di problemi presenti nel sito ti permette di partire da quelli più facili fino ad arrivare a quelli più difficili: in questo modo migliorerai sempre più le tue abilità di programmazione e la tua capacità di analizzare ed affrontare problemi computazionali!"
 msgstr "La amplia variedad de problemas del sitio te permite empezar por los más fáciles y llegar hasta los más difíciles: así mejorarás cada vez más tus habilidades de programación y tu capacidad para analizar y afrontar problemas computacionales."
 
 #: src/app/(training)/(home)/page.tsx
+msgid "La vasta scelta di problemi presenti nel sito ti permetterà di prepararti al meglio per ogni fase delle Olimpiadi, partendo dalla fase scolastica fino ad arrivare alla finale nazionale."
+msgstr "La amplia variedad de problemas presentes en el sitio te permitirá prepararte de la mejor manera para cada fase de las Olimpiadas, desde la fase escolar hasta la final nacional."
+
+#: src/app/(training)/(home)/legacy-home.tsx
+#: src/app/(training)/(home)/page.tsx
 msgid "Leggi la wiki"
 msgstr "Leer la wiki"
 
-#: src/app/(training)/(home)/page.tsx
+#: src/app/(training)/(home)/legacy-home.tsx
 msgid "Leggi la wiki »"
 msgstr "Lee la wiki »"
 
@@ -954,7 +977,7 @@ msgstr "Mención"
 msgid "Metodo di autenticazione temporaneamente non disponibile"
 msgstr "Método de autenticación temporalmente no disponible"
 
-#: src/app/(training)/(home)/page.tsx
+#: src/app/(training)/(home)/legacy-home.tsx
 msgid "Mettiti alla prova"
 msgstr "Ponte a prueba"
 
@@ -979,6 +1002,10 @@ msgstr "Editar perfil"
 msgid "Modifica scuola"
 msgstr "Modificar escuela"
 
+#: src/app/(training)/ranking/fastest/task-list.tsx
+msgid "Mostra altri {moreCount}"
+msgstr "Mostrar {moreCount} más"
+
 #: src/app/(training)/task/[name]/tags/page-client.tsx
 msgid "Mostra tag"
 msgstr "Mostrar etiquetas"
@@ -1001,6 +1028,10 @@ msgid "Nazionali e OIS"
 msgstr "Nacionales y OIS"
 
 #: src/app/(training)/(home)/page.tsx
+msgid "Nazionali, OIS e altre gare"
+msgstr "Nacionales, OIS y otras competiciones"
+
+#: src/app/(training)/(home)/legacy-home.tsx
 msgid "Nel portale delle statistiche troverai informazioni sulle edizioni passate, tra cui come gli studenti che hanno partecipato prima di te si sono classificati, e quali di loro hanno gareggiato a livello internazionale."
 msgstr "En el portal de estadísticas encontrarás información sobre las ediciones pasadas, incluida la clasificación de los estudiantes que participaron antes que tú y cuáles de ellos compitieron a nivel internacional."
 
@@ -1008,6 +1039,7 @@ msgstr "En el portal de estadísticas encontrarás información sobre las edicio
 msgid "Nel sito ufficiale potrai trovare il regolamento, il calendario e le modalità di iscrizione."
 msgstr "En el sitio oficial podrás encontrar el reglamento, el calendario y las modalidades de inscripción."
 
+#: src/app/(training)/(home)/legacy-home.tsx
 #: src/app/(training)/(home)/page.tsx
 msgid "Nella wiki ufficiale troverai spiegazioni dettagliate e soluzioni di problemi passati, oltre che a tutorial approfonditi su tecniche algoritmiche avanzate."
 msgstr "En la wiki oficial encontrarás explicaciones detalladas y soluciones de problemas pasados, así como tutoriales avanzados sobre técnicas algorítmicas."
@@ -1023,6 +1055,10 @@ msgstr "No se encontraron diarios"
 #: src/components/forum-posts.tsx
 msgid "Nessun post trovato."
 msgstr "No se encontraron publicaciones."
+
+#: src/app/(training)/user/[username]/task-scores.tsx
+msgid "Nessun problema con il miglior tempo"
+msgstr "Ningún problema con el mejor tiempo"
 
 #: src/app/(training)/user/[username]/task-scores.tsx
 msgid "Nessun problema risolto"
@@ -1042,7 +1078,7 @@ msgid "Nessun tag"
 msgstr "Ninguna etiqueta"
 
 #: src/app/(training)/ranking/[page]/page.tsx
-#: src/app/(training)/ranking/fastest/page.tsx
+#: src/app/(training)/ranking/fastest/[page]/page.tsx
 msgid "Nessun utente trovato"
 msgstr "Ningún usuario encontrado"
 
@@ -1156,9 +1192,14 @@ msgstr "OTP caducado"
 msgid "Ottieni input"
 msgstr "Obtener input"
 
+#: src/app/(training)/(home)/page.tsx
+msgid "Padroneggia tutte le tecniche"
+msgstr "Domina todas las técnicas"
+
 #: src/app/(training)/(terry)/tasks/terry/[page]/page-client.tsx
 #: src/app/(training)/diari/[page]/page-client.tsx
 #: src/app/(training)/ranking/[page]/page.tsx
+#: src/app/(training)/ranking/fastest/[page]/page.tsx
 #: src/app/(training)/tasks/[page]/page-client.tsx
 #: src/components/pagination.tsx
 msgid "Pagina {page}"
@@ -1226,7 +1267,7 @@ msgstr "Más recientes"
 msgid "Portale di allenamento dei Giochi di Fibonacci"
 msgstr "Portal de entrenamiento de los Juegos de Fibonacci"
 
-#: src/app/(training)/(home)/page.tsx
+#: src/app/(training)/(home)/legacy-home.tsx
 msgid "Portale di allenamento delle Olimpiadi Italiane di Informatica"
 msgstr "Portal de entrenamiento de las Olimpiadas Italianas de Informática"
 
@@ -1238,7 +1279,7 @@ msgstr "Posición"
 msgid "Pre-OII"
 msgstr "Pre-OII"
 
-#: src/app/(training)/(home)/page.tsx
+#: src/app/(training)/(home)/legacy-home.tsx
 msgid "Presentati agli altri aspiranti olimpici nel forum della piattaforma, discuti dei problemi, risolvi tutti i tuoi dubbi su: costrutti di base del tuo linguaggio di programmazione, algoritmi e strutture dati di libreria, tecniche algoritmiche, e tanto altro!"
 msgstr "Preséntate a los demás aspirantes a olímpicos en el foro de la plataforma, discute los problemas y resuelve todas tus dudas sobre: las construcciones básicas de tu lenguaje de programación, algoritmos y estructuras de datos de la biblioteca, técnicas algorítmicas y mucho más."
 
@@ -1251,15 +1292,12 @@ msgid "Probabilmente hai sbagliato a selezionare il linguaggio, in caso contrari
 msgstr "Probablemente te equivocaste al seleccionar el lenguaje, de lo contrario te sugerimos que dejes de usar Pascal y aprendas un lenguaje más moderno."
 
 #: src/app/(training)/navbar.tsx
+#: src/app/(training)/user/[username]/page.tsx
 #: src/app/algobadge/(categories)/navbar.tsx
 msgid "Problemi"
 msgstr "Problemas"
 
-#: src/app/(training)/ranking/fastest/page.tsx
-msgid "Problemi con tempo migliore a pari merito"
-msgstr "Problemas con mejor tiempo empatado"
-
-#: src/app/(training)/(home)/page.tsx
+#: src/app/(training)/(home)/legacy-home.tsx
 msgid "Problemi delle territoriali »"
 msgstr "Problemas de las territoriales »"
 
@@ -1287,6 +1325,10 @@ msgstr "Problemas por técnica"
 #: src/app/(training)/user/[username]/stats.tsx
 msgid "Problemi risolti"
 msgstr "Problemas resueltos"
+
+#: src/app/(training)/user/[username]/page.tsx
+msgid "Problemi risolti con miglior tempo"
+msgstr "Problemas resueltos con mejor tiempo"
 
 #: src/app/signup/page.tsx
 #: src/components/navbar/user-dropdown.tsx
@@ -1318,7 +1360,7 @@ msgstr "Provincia"
 msgid "Pseudocodice"
 msgstr "Pseudocódigo"
 
-#: src/app/(training)/ranking/tabs.tsx
+#: src/app/(training)/navbar.tsx
 #: src/app/(training)/user/[username]/progress-chart.tsx
 msgid "Punteggio"
 msgstr "Puntuación"
@@ -1382,6 +1424,7 @@ msgstr "Eliminar etiqueta {0}"
 msgid "Ripetere autenticazione"
 msgstr "Volver a autenticarse"
 
+#: src/app/(training)/(home)/legacy-home.tsx
 #: src/app/(training)/(home)/page.tsx
 msgid "Risolvi tutti i problemi"
 msgstr "Resuelve todos los problemas"
@@ -1448,6 +1491,7 @@ msgstr "Elige la región"
 msgid "Scegli la scuola"
 msgstr "Elige la escuela"
 
+#: src/app/(training)/(home)/page.tsx
 #: src/app/(training)/navbar.tsx
 #: src/app/(training)/tasks/events/page.tsx
 msgid "Scolastiche"
@@ -1505,6 +1549,10 @@ msgid "Sessione scaduta"
 msgstr "Sesión caducada"
 
 #: src/app/(training)/(home)/page.tsx
+msgid "Sfida i nostri campioni"
+msgstr "Desafía a nuestros campeones"
+
+#: src/app/(training)/(home)/legacy-home.tsx
 msgid "Sfidati a risolvere i problemi che sono stati dati alle selezioni territoriali delle Olimpiadi Italiane di Informatica. Questo è un ottimo modo per testare le tue conoscenze!"
 msgstr "Ponte a prueba resolviendo los problemas propuestos en las selecciones territoriales de las Olimpiadas Italianas de Informática. ¡Es una excelente manera de comprobar tus conocimientos!"
 
@@ -1540,8 +1588,7 @@ msgstr "Soluciones correctas:"
 msgid "Soluzioni inviate:"
 msgstr "Soluciones enviadas:"
 
-#: src/app/(training)/ranking/fastest/page.tsx
-#: src/app/(training)/ranking/tabs.tsx
+#: src/app/(training)/navbar.tsx
 #: src/app/(training)/task/[name]/stats/page.tsx
 msgid "Soluzioni più veloci"
 msgstr "Soluciones más rápidas"
@@ -1589,6 +1636,7 @@ msgstr "Estadísticas generales"
 msgid "Stato server"
 msgstr "Estado del servidor"
 
+#: src/app/(training)/(home)/page.tsx
 #: src/lib/algobadge.ts
 msgid "Strutture dati"
 msgstr "Estructuras de datos"
@@ -1645,6 +1693,7 @@ msgstr "Tiempo de ejecución"
 msgid "Tempo impiegato dalla fase di compilazione che precede l'esecuzione. Non è vincolato dal limite di tempo del problema e non influenza il punteggio."
 msgstr "Tiempo empleado por la fase de compilación que precede a la ejecución. No está limitado por el tiempo del problema y no influye en la puntuación."
 
+#: src/app/(training)/(home)/page.tsx
 #: src/app/(training)/navbar.tsx
 #: src/app/(training)/tasks/years/oii/table.tsx
 #: src/app/algobadge/(categories)/navbar.tsx
@@ -1730,6 +1779,10 @@ msgstr "TOTP no habilitado"
 #: src/app/(training)/task/[name]/layout.tsx
 msgid "Traduzioni:"
 msgstr "Traducciones:"
+
+#: src/app/(training)/(home)/page.tsx
+msgid "Tutte le categorie"
+msgstr "Todas las categorías"
 
 #: src/app/algobadge/bulk/table.tsx
 msgid "Username"
@@ -1823,7 +1876,7 @@ msgstr "Tema antiguo"
 msgid "Verifica email"
 msgstr "Verificar correo electrónico"
 
-#: src/app/(training)/(home)/page.tsx
+#: src/app/(training)/(home)/legacy-home.tsx
 msgid "Visita il forum »"
 msgstr "Visita el foro »"
 
@@ -1841,5 +1894,6 @@ msgid "Voglio cancellare questo account"
 msgstr "Quiero eliminar esta cuenta"
 
 #: src/app/(training)/(home)/footer.tsx
+#: src/app/(training)/(home)/page.tsx
 msgid "Wiki"
 msgstr "Wiki"

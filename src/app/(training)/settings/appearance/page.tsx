@@ -13,7 +13,7 @@ export default async function Page() {
   const user = await getSessionUser();
 
   return (
-    <div className="flex flex-col gap-2 w-full max-w-sm mx-auto md:max-w-xl">
+    <div className="flex flex-col gap-2 w-full max-w-sm mx-auto lg:max-w-xl">
       <H2>
         <Trans>Aspetto</Trans>
       </H2>
