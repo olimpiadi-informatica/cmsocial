@@ -1,9 +1,9 @@
-import type { ComponentType, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { SiWikipedia } from "@icons-pack/react-simple-icons";
 import { Trans } from "@lingui/react/macro";
-import { BatteryFull, MessagesSquare, Route, Star, Trophy } from "lucide-react";
 
+import { LegacyIcon } from "~/components/legacy/icon";
 import { Link } from "~/components/link";
 
 import { Footer } from "./footer";
@@ -27,7 +27,7 @@ export function LegacyHome() {
       </section>
       <main className="mx-auto grid max-w-screen-xl grid-cols-1 gap-x-8 gap-y-12 px-4 py-12 md:grid-cols-3">
         <HomeCard
-          icon={Route}
+          icon={<LegacyIcon name="road" />}
           title={<Trans>Impara gradualmente</Trans>}
           action={
             <CardButton href="/algobadge">
@@ -41,7 +41,7 @@ export function LegacyHome() {
           </Trans>
         </HomeCard>
         <HomeCard
-          icon={Star}
+          icon={<LegacyIcon name="star-o" />}
           title={<Trans>Mettiti alla prova</Trans>}
           action={
             <CardButton href="/tasks/terry/1">
@@ -55,7 +55,7 @@ export function LegacyHome() {
           </Trans>
         </HomeCard>
         <HomeCard
-          icon={BatteryFull}
+          icon={<LegacyIcon name="battery-full" />}
           title={<Trans>Risolvi tutti i problemi</Trans>}
           action={
             <CardButton href="/tasks/1">
@@ -70,7 +70,7 @@ export function LegacyHome() {
           </Trans>
         </HomeCard>
         <HomeCard
-          icon={MessagesSquare}
+          icon={<LegacyIcon name="comments" />}
           title={<Trans>Entra nella community</Trans>}
           action={
             <CardButton href="https://forum.olinfo.it">
@@ -85,7 +85,7 @@ export function LegacyHome() {
           </Trans>
         </HomeCard>
         <HomeCard
-          icon={SiWikipedia}
+          icon={<SiWikipedia size={38} />}
           title={<Trans>Leggi la wiki</Trans>}
           action={
             <CardButton href="https://wiki.olinfo.it">
@@ -98,7 +98,7 @@ export function LegacyHome() {
           </Trans>
         </HomeCard>
         <HomeCard
-          icon={Trophy}
+          icon={<LegacyIcon name="trophy" />}
           title={<Trans>Accedi alle statistiche</Trans>}
           action={
             <CardButton href="/ranking/1">
@@ -118,17 +118,17 @@ export function LegacyHome() {
 }
 
 type HomeCardProps = {
-  icon: ComponentType<{ size?: number }>;
+  icon: ReactNode;
   title: ReactNode;
   children: ReactNode;
   action: ReactNode;
 };
 
-function HomeCard({ icon: Icon, title, children, action }: HomeCardProps) {
+function HomeCard({ icon, title, children, action }: HomeCardProps) {
   return (
     <div className="flex flex-col gap-4">
-      <h2 className="flex items-center gap-3 text-3xl font-medium">
-        <Icon size={30} />
+      <h2 className="flex items-center gap-2 text-3xl font-medium">
+        {icon}
         {title}
       </h2>
       <p>{children}</p>

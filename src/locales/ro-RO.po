@@ -51,6 +51,7 @@ msgstr "2FA nu este activat"
 msgid "Accedi"
 msgstr "Autentifică-te"
 
+#: src/components/legacy/navbar/index.tsx
 #: src/components/navbar/login-button.tsx
 msgid "Accedi / Registrati"
 msgstr "Autentifică-te / Înregistrează-te"
@@ -204,6 +205,10 @@ msgstr "Arce ale grafului"
 msgid "Archivio dei problemi »"
 msgstr "Arhiva problemelor »"
 
+#: src/components/legacy/navbar/index.tsx
+msgid "Archivio task e quiz"
+msgstr "Arhiva de sarcini și quiz-uri"
+
 #: src/app/algobadge/bulk/common.ts
 msgid "Argento"
 msgstr "Argint"
@@ -268,6 +273,7 @@ msgstr "Schimbă adresa de e-mail"
 msgid "Cambia input"
 msgstr "Schimbă inputul"
 
+#: src/components/legacy/navbar/client.tsx
 #: src/components/navbar/locale-dropdown.tsx
 msgid "Cambia lingua"
 msgstr "Schimbă limba"
@@ -309,6 +315,10 @@ msgstr "Căutare alte subiecte"
 #: src/app/(training)/settings/appearance/theme-selector.tsx
 msgid "Chiaro"
 msgstr "Luminos"
+
+#: src/components/legacy/navbar/index.tsx
+msgid "Classifica"
+msgstr "Clasament"
 
 #: src/app/(training)/navbar.tsx
 msgid "Classifiche"
@@ -604,6 +614,7 @@ msgstr "Eroare necunoscută"
 msgid "Errore:"
 msgstr "Eroare:"
 
+#: src/components/legacy/navbar/client.tsx
 #: src/components/navbar/logout-button.tsx
 msgid "Esci"
 msgstr "Deconectează-te"
@@ -672,6 +683,7 @@ msgstr "Gata"
 
 #: src/app/(training)/navbar.tsx
 #: src/app/algobadge/(categories)/navbar.tsx
+#: src/components/legacy/navbar/index.tsx
 msgid "Forum"
 msgstr "Forum"
 
@@ -764,6 +776,7 @@ msgstr "Ai atins distincția de diamant!"
 #: src/app/algobadge/(categories)/navbar.tsx
 #: src/app/algobadge/bulk/layout.tsx
 #: src/app/fibonacci/navbar.tsx
+#: src/components/legacy/navbar/index.tsx
 msgid "Home"
 msgstr "Acasă"
 
@@ -789,6 +802,7 @@ msgstr "Impersonifică"
 msgid "Impossibile scollegare l'account"
 msgstr "Nu se poate deconecta contul"
 
+#: src/components/legacy/navbar/index.tsx
 #: src/components/navbar/user-dropdown.tsx
 msgid "Impostazioni"
 msgstr "Setări"
@@ -897,6 +911,10 @@ msgstr "Citește wiki-ul"
 msgid "Leggi la wiki »"
 msgstr "Citește wiki-ul »"
 
+#: src/components/legacy/navbar/index.tsx
+msgid "Lezioni"
+msgstr "Lecții"
+
 #: src/app/(training)/task/[name]/layout.tsx
 msgid "Limite di memoria:"
 msgstr "Limita de memorie:"
@@ -957,6 +975,10 @@ msgstr "Lungime arce"
 msgid "Matematica"
 msgstr "Matematică"
 
+#: src/components/legacy/navbar/index.tsx
+msgid "Materiale"
+msgstr "Materiale"
+
 #: src/app/(training)/navbar.tsx
 msgid "Materiale didattico"
 msgstr "Materiale didactice"
@@ -968,6 +990,10 @@ msgstr "Memorie"
 #: src/app/(training)/task/[name]/submissions/[id]/page-client.tsx
 msgid "Memoria utilizzata durante la fase di compilazione che precede l'esecuzione. Non è vincolata dal limite di memoria del problema e non influenza il punteggio."
 msgstr "Memoria utilizată în timpul fazei de compilare care precede execuția. Nu este limitată de limita de memorie a problemei și nu influențează scorul."
+
+#: src/components/legacy/navbar/index.tsx
+msgid "Menu"
+msgstr "Meniu"
 
 #: src/app/algobadge/bulk/common.ts
 msgid "Menzione"
@@ -1331,6 +1357,7 @@ msgid "Problemi risolti con miglior tempo"
 msgstr "Probleme rezolvate cu cel mai bun timp"
 
 #: src/app/signup/page.tsx
+#: src/components/legacy/navbar/index.tsx
 #: src/components/navbar/user-dropdown.tsx
 msgid "Profilo"
 msgstr "Profil"
@@ -1388,6 +1415,10 @@ msgstr "Acest input a expirat."
 #: src/app/(training)/(terry)/task/terry/[name]/submit/page-client.tsx
 msgid "Questo input scade <0/>."
 msgstr "Acest input expiră <0/>."
+
+#: src/components/legacy/navbar/index.tsx
+msgid "Quiz"
+msgstr "Quiz"
 
 #: src/app/(training)/(email-callback)/reset-password/page.tsx
 #: src/app/(training)/forgot-password/page-client.tsx
@@ -1673,6 +1704,14 @@ msgstr "Etichete"
 msgid "Task non trovato"
 msgstr "Task-ul nu a fost găsit"
 
+#: src/components/legacy/navbar/index.tsx
+msgid "Task per evento"
+msgstr "Sarcini pe concurs"
+
+#: src/components/legacy/navbar/index.tsx
+msgid "Task per tecnica"
+msgstr "Sarcini pe tehnică"
+
 #: src/app/(training)/settings/appearance/theme-selector.tsx
 msgid "Tema"
 msgstr "Temă"
@@ -1783,6 +1822,10 @@ msgstr "Traduceri:"
 #: src/app/(training)/(home)/page.tsx
 msgid "Tutte le categorie"
 msgstr "Toate categoriile"
+
+#: src/components/legacy/navbar/index.tsx
+msgid "Tutti i task"
+msgstr "Toate sarcinile"
 
 #: src/app/algobadge/bulk/table.tsx
 msgid "Username"

@@ -7,6 +7,7 @@ import { Dropdown, DropdownButton, DropdownMenu } from "@olinfo/react-components
 import { ChevronDown, Languages } from "lucide-react";
 
 import { Flag } from "~/components/flags";
+import { locales } from "~/lib/locale-types";
 
 import { DropdownAction } from "./dropdown-action";
 
@@ -20,30 +21,11 @@ export function LocaleDropdown() {
         <ChevronDown size={18} strokeWidth={2.5} />
       </DropdownButton>
       <DropdownMenu>
-        <LocaleItem lang="it-IT">
-          <Flag locale="it" /> Italiano
-        </LocaleItem>
-        <LocaleItem lang="en-GB">
-          <Flag locale="gb" /> English
-        </LocaleItem>
-        <LocaleItem lang="pl-PL">
-          <Flag locale="pl" /> Polski
-        </LocaleItem>
-        <LocaleItem lang="de-DE">
-          <Flag locale="de" /> Deutsch (beta)
-        </LocaleItem>
-        <LocaleItem lang="es-ES">
-          <Flag locale="es" /> Español (beta)
-        </LocaleItem>
-        <LocaleItem lang="fr-FR">
-          <Flag locale="fr" /> Français (beta)
-        </LocaleItem>
-        <LocaleItem lang="ro-RO">
-          <Flag locale="ro" /> Română (beta)
-        </LocaleItem>
-        <LocaleItem lang="hu-HU">
-          <Flag locale="hu" /> Magyar (beta)
-        </LocaleItem>
+        {locales.map((l) => (
+          <LocaleItem lang={l.code} key={l.code}>
+            <Flag locale={l.flag} /> {l.label}
+          </LocaleItem>
+        ))}
       </DropdownMenu>
     </Dropdown>
   );

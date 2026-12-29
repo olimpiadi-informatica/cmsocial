@@ -1,0 +1,353 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  min-height: 50px;
+  background-color: #222;
+  background-image: linear-gradient(to bottom, #3c3c3c 0%, #222 100%);
+  border-bottom: 1px solid #090909;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 1px 5px rgba(0, 0, 0, 0.75);
+  color: #9d9d9d;
+  font-size: 14px;
+  line-height: 1.42857143;
+}
+
+.container {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  max-width: 750px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  margin-left: -15px;
+  padding: 15px;
+  color: #9d9d9d;
+  text-decoration: none;
+}
+
+.brand:hover,
+.brand:focus-visible {
+  color: #fff;
+}
+
+.brandIcon {
+  font-size: 24px;
+}
+
+.collapse {
+  display: flex;
+  flex: 1;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.nav,
+.navRight {
+  display: flex;
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navRight {
+  margin-left: auto;
+  margin-right: -15px;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 50px;
+  padding: 15px;
+  border: 0;
+  background: transparent;
+  color: #9d9d9d;
+  font: inherit;
+  line-height: 20px;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.toggle:hover,
+.toggle:focus-visible {
+  color: #fff;
+  text-decoration: none;
+}
+
+.open > .toggle {
+  background-color: #080808;
+  color: #fff;
+}
+
+.navIcon {
+  font-size: 1.3333333em;
+}
+
+.caret {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-left: 2px;
+  vertical-align: middle;
+  border-top: 4px solid;
+  border-right: 4px solid transparent;
+  border-left: 4px solid transparent;
+}
+
+.menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1000;
+  display: block;
+  min-width: 160px;
+  margin: 2px 0 0;
+  padding: 5px 0;
+  background-color: #fff;
+  background-clip: padding-box;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+  color: #333;
+  list-style: none;
+  text-align: left;
+}
+
+.menuRight {
+  right: 0;
+  left: auto;
+}
+
+.menuItem {
+  display: block;
+}
+
+.menuLink,
+.menuButton {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 3px 20px;
+  clear: both;
+  border: 0;
+  background: transparent;
+  color: #333;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.42857143;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.menuLink:hover,
+.menuLink:focus-visible,
+.menuButton:hover,
+.menuButton:focus-visible {
+  background-color: #f5f5f5;
+  color: #262626;
+  text-decoration: none;
+}
+
+.menuIcon {
+  flex: none;
+  width: 1.2857142857em;
+  margin-right: 4px;
+}
+
+.menuDivider {
+  height: 1px;
+  margin: 9px 0;
+  overflow: hidden;
+  background-color: #e5e5e5;
+}
+
+.active,
+.active:hover,
+.active:focus-visible {
+  background-color: #337ab7;
+  color: #fff;
+  text-decoration: none;
+}
+
+.toggleCheckbox {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.toggleButton {
+  display: none;
+}
+
+.toggleBar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  border-radius: 1px;
+  background-color: #fff;
+}
+
+.toggleBar + .toggleBar {
+  margin-top: 4px;
+}
+
+@media (min-width: 768px) {
+  .container {
+    flex-wrap: nowrap;
+  }
+}
+
+@media (min-width: 992px) {
+  .container {
+    max-width: 970px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1170px;
+  }
+}
+
+@media (max-width: 767px) {
+  .container {
+    display: block;
+    max-width: none;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 50px;
+    margin: 0 -15px;
+  }
+
+  .toggleButton {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    margin: 8px 15px 8px 0;
+    padding: 9px 10px;
+    border: 1px solid #333;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .toggleButton:hover {
+    background-color: #333;
+  }
+
+  .brand {
+    margin-left: 0;
+    padding: 15px;
+  }
+
+  .collapse {
+    display: none;
+    margin: 0 -15px;
+    padding: 0 15px;
+    border-top: 1px solid #101010;
+  }
+
+  .container:has(.toggleCheckbox:checked) .collapse {
+    display: block;
+  }
+
+  .nav,
+  .navRight {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    margin: 7.5px -15px;
+    padding: 0;
+  }
+
+  .item {
+    display: block;
+    height: auto;
+  }
+
+  .toggle {
+    display: flex;
+    width: 100%;
+    height: auto;
+    padding: 10px 15px;
+    line-height: 20px;
+  }
+
+  .open > .toggle {
+    background-color: #080808;
+    color: #fff;
+  }
+
+  .menu,
+  .menuRight {
+    position: static;
+    right: auto;
+    left: auto;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    padding: 5px 0;
+    background-color: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .menuLink,
+  .menuButton {
+    padding: 5px 15px 5px 25px;
+    line-height: 20px;
+    color: #9d9d9d;
+  }
+
+  .menuLink:hover,
+  .menuLink:focus-visible,
+  .menuButton:hover,
+  .menuButton:focus-visible {
+    background-color: transparent;
+    color: #fff;
+  }
+
+  .active,
+  .active:hover,
+  .active:focus-visible {
+    background-color: #080808;
+    color: #fff;
+  }
+
+  .menuDivider {
+    background-color: #080808;
+  }
+}

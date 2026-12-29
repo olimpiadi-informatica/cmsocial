@@ -51,6 +51,7 @@ msgstr "A 2FA nincs engedélyezve"
 msgid "Accedi"
 msgstr "Bejelentkezés"
 
+#: src/components/legacy/navbar/index.tsx
 #: src/components/navbar/login-button.tsx
 msgid "Accedi / Registrati"
 msgstr "Bejelentkezés / Regisztráció"
@@ -204,6 +205,10 @@ msgstr "Gráf élek"
 msgid "Archivio dei problemi »"
 msgstr "Feladatarchívum »"
 
+#: src/components/legacy/navbar/index.tsx
+msgid "Archivio task e quiz"
+msgstr "Feladatok és kvízek archívuma"
+
 #: src/app/algobadge/bulk/common.ts
 msgid "Argento"
 msgstr "Ezüst"
@@ -268,6 +273,7 @@ msgstr "E-mail cím módosítása"
 msgid "Cambia input"
 msgstr "Új bemenet generálása"
 
+#: src/components/legacy/navbar/client.tsx
 #: src/components/navbar/locale-dropdown.tsx
 msgid "Cambia lingua"
 msgstr "Nyelv váltása"
@@ -309,6 +315,10 @@ msgstr "További témák keresése"
 #: src/app/(training)/settings/appearance/theme-selector.tsx
 msgid "Chiaro"
 msgstr "Világos"
+
+#: src/components/legacy/navbar/index.tsx
+msgid "Classifica"
+msgstr "Ranglista"
 
 #: src/app/(training)/navbar.tsx
 msgid "Classifiche"
@@ -604,6 +614,7 @@ msgstr "Ismeretlen hiba"
 msgid "Errore:"
 msgstr "Hiba:"
 
+#: src/components/legacy/navbar/client.tsx
 #: src/components/navbar/logout-button.tsx
 msgid "Esci"
 msgstr "Kijelentkezés"
@@ -672,6 +683,7 @@ msgstr "Kész"
 
 #: src/app/(training)/navbar.tsx
 #: src/app/algobadge/(categories)/navbar.tsx
+#: src/components/legacy/navbar/index.tsx
 msgid "Forum"
 msgstr "Fórum"
 
@@ -764,6 +776,7 @@ msgstr "Elérte a gyémánt jelvényt!"
 #: src/app/algobadge/(categories)/navbar.tsx
 #: src/app/algobadge/bulk/layout.tsx
 #: src/app/fibonacci/navbar.tsx
+#: src/components/legacy/navbar/index.tsx
 msgid "Home"
 msgstr "Kezdőlap"
 
@@ -789,6 +802,7 @@ msgstr "Megszemélyesítés"
 msgid "Impossibile scollegare l'account"
 msgstr "Nem lehet leválasztani a fiókot"
 
+#: src/components/legacy/navbar/index.tsx
 #: src/components/navbar/user-dropdown.tsx
 msgid "Impostazioni"
 msgstr "Beállítások"
@@ -897,6 +911,10 @@ msgstr "Olvassa el a wikit"
 msgid "Leggi la wiki »"
 msgstr "Olvassa el a wikit »"
 
+#: src/components/legacy/navbar/index.tsx
+msgid "Lezioni"
+msgstr "Leckék"
+
 #: src/app/(training)/task/[name]/layout.tsx
 msgid "Limite di memoria:"
 msgstr "Memória korlát:"
@@ -957,6 +975,10 @@ msgstr "Élhossz"
 msgid "Matematica"
 msgstr "Matematika"
 
+#: src/components/legacy/navbar/index.tsx
+msgid "Materiale"
+msgstr "Tananyag"
+
 #: src/app/(training)/navbar.tsx
 msgid "Materiale didattico"
 msgstr "Tananyagok"
@@ -968,6 +990,10 @@ msgstr "Memória"
 #: src/app/(training)/task/[name]/submissions/[id]/page-client.tsx
 msgid "Memoria utilizzata durante la fase di compilazione che precede l'esecuzione. Non è vincolata dal limite di memoria del problema e non influenza il punteggio."
 msgstr "A végrehajtást megelőző fordítási fázisban felhasznált memória. Ez nincs korlátozva a feladat memóriakorlátja által, és nem befolyásolja a pontszámot."
+
+#: src/components/legacy/navbar/index.tsx
+msgid "Menu"
+msgstr "Menü"
 
 #: src/app/algobadge/bulk/common.ts
 msgid "Menzione"
@@ -1331,6 +1357,7 @@ msgid "Problemi risolti con miglior tempo"
 msgstr "Legjobb idővel megoldott feladatok"
 
 #: src/app/signup/page.tsx
+#: src/components/legacy/navbar/index.tsx
 #: src/components/navbar/user-dropdown.tsx
 msgid "Profilo"
 msgstr "Profil"
@@ -1388,6 +1415,10 @@ msgstr "Ez a bemenet lejárt."
 #: src/app/(training)/(terry)/task/terry/[name]/submit/page-client.tsx
 msgid "Questo input scade <0/>."
 msgstr "Ez a bemenet ekkor jár le: <0/>."
+
+#: src/components/legacy/navbar/index.tsx
+msgid "Quiz"
+msgstr "Kvíz"
 
 #: src/app/(training)/(email-callback)/reset-password/page.tsx
 #: src/app/(training)/forgot-password/page-client.tsx
@@ -1673,6 +1704,14 @@ msgstr "Címkék"
 msgid "Task non trovato"
 msgstr "A feladat nem található"
 
+#: src/components/legacy/navbar/index.tsx
+msgid "Task per evento"
+msgstr "Feladatok verseny szerint"
+
+#: src/components/legacy/navbar/index.tsx
+msgid "Task per tecnica"
+msgstr "Feladatok technika szerint"
+
 #: src/app/(training)/settings/appearance/theme-selector.tsx
 msgid "Tema"
 msgstr "Téma"
@@ -1783,6 +1822,10 @@ msgstr "Fordítások:"
 #: src/app/(training)/(home)/page.tsx
 msgid "Tutte le categorie"
 msgstr "Összes kategória"
+
+#: src/components/legacy/navbar/index.tsx
+msgid "Tutti i task"
+msgstr "Minden feladat"
 
 #: src/app/algobadge/bulk/table.tsx
 msgid "Username"

@@ -51,6 +51,7 @@ msgstr "2FA non activé"
 msgid "Accedi"
 msgstr "Se connecter"
 
+#: src/components/legacy/navbar/index.tsx
 #: src/components/navbar/login-button.tsx
 msgid "Accedi / Registrati"
 msgstr "Se connecter / S'inscrire"
@@ -204,6 +205,10 @@ msgstr "Arcs du graphe"
 msgid "Archivio dei problemi »"
 msgstr "Archive des problèmes »"
 
+#: src/components/legacy/navbar/index.tsx
+msgid "Archivio task e quiz"
+msgstr "Archive des tâches et quiz"
+
 #: src/app/algobadge/bulk/common.ts
 msgid "Argento"
 msgstr "Argent"
@@ -268,6 +273,7 @@ msgstr "Changer d'adresse e-mail"
 msgid "Cambia input"
 msgstr "Changer d'input"
 
+#: src/components/legacy/navbar/client.tsx
 #: src/components/navbar/locale-dropdown.tsx
 msgid "Cambia lingua"
 msgstr "Changer de langue"
@@ -309,6 +315,10 @@ msgstr "Rechercher d'autres sujets"
 #: src/app/(training)/settings/appearance/theme-selector.tsx
 msgid "Chiaro"
 msgstr "Clair"
+
+#: src/components/legacy/navbar/index.tsx
+msgid "Classifica"
+msgstr "Classement"
 
 #: src/app/(training)/navbar.tsx
 msgid "Classifiche"
@@ -604,6 +614,7 @@ msgstr "Erreur inconnue"
 msgid "Errore:"
 msgstr "Erreur :"
 
+#: src/components/legacy/navbar/client.tsx
 #: src/components/navbar/logout-button.tsx
 msgid "Esci"
 msgstr "Se déconnecter"
@@ -672,6 +683,7 @@ msgstr "Fin"
 
 #: src/app/(training)/navbar.tsx
 #: src/app/algobadge/(categories)/navbar.tsx
+#: src/components/legacy/navbar/index.tsx
 msgid "Forum"
 msgstr "Forum"
 
@@ -764,6 +776,7 @@ msgstr "Vous avez atteint le badge de diamant !"
 #: src/app/algobadge/(categories)/navbar.tsx
 #: src/app/algobadge/bulk/layout.tsx
 #: src/app/fibonacci/navbar.tsx
+#: src/components/legacy/navbar/index.tsx
 msgid "Home"
 msgstr "Accueil"
 
@@ -789,6 +802,7 @@ msgstr "Impersonnifier"
 msgid "Impossibile scollegare l'account"
 msgstr "Impossible de dissocier le compte"
 
+#: src/components/legacy/navbar/index.tsx
 #: src/components/navbar/user-dropdown.tsx
 msgid "Impostazioni"
 msgstr "Paramètres"
@@ -897,6 +911,10 @@ msgstr "Lire la wiki"
 msgid "Leggi la wiki »"
 msgstr "Lisez la wiki »"
 
+#: src/components/legacy/navbar/index.tsx
+msgid "Lezioni"
+msgstr "Leçons"
+
 #: src/app/(training)/task/[name]/layout.tsx
 msgid "Limite di memoria:"
 msgstr "Limite de mémoire :"
@@ -957,6 +975,10 @@ msgstr "Longueur des arcs"
 msgid "Matematica"
 msgstr "Mathématiques"
 
+#: src/components/legacy/navbar/index.tsx
+msgid "Materiale"
+msgstr "Matériel"
+
 #: src/app/(training)/navbar.tsx
 msgid "Materiale didattico"
 msgstr "Matériel pédagogique"
@@ -968,6 +990,10 @@ msgstr "Mémoire"
 #: src/app/(training)/task/[name]/submissions/[id]/page-client.tsx
 msgid "Memoria utilizzata durante la fase di compilazione che precede l'esecuzione. Non è vincolata dal limite di memoria del problema e non influenza il punteggio."
 msgstr "Mémoire utilisée pendant la phase de compilation précédant l'exécution. Elle n'est pas contrainte par la limite de mémoire du problème et n'affecte pas le score."
+
+#: src/components/legacy/navbar/index.tsx
+msgid "Menu"
+msgstr "Menu"
 
 #: src/app/algobadge/bulk/common.ts
 msgid "Menzione"
@@ -1331,6 +1357,7 @@ msgid "Problemi risolti con miglior tempo"
 msgstr "Problèmes résolus avec meilleur temps"
 
 #: src/app/signup/page.tsx
+#: src/components/legacy/navbar/index.tsx
 #: src/components/navbar/user-dropdown.tsx
 msgid "Profilo"
 msgstr "Profil"
@@ -1388,6 +1415,10 @@ msgstr "Cet input a expiré."
 #: src/app/(training)/(terry)/task/terry/[name]/submit/page-client.tsx
 msgid "Questo input scade <0/>."
 msgstr "Cet input expire <0/>."
+
+#: src/components/legacy/navbar/index.tsx
+msgid "Quiz"
+msgstr "Quiz"
 
 #: src/app/(training)/(email-callback)/reset-password/page.tsx
 #: src/app/(training)/forgot-password/page-client.tsx
@@ -1673,6 +1704,14 @@ msgstr "Tags"
 msgid "Task non trovato"
 msgstr "Tâche introuvable"
 
+#: src/components/legacy/navbar/index.tsx
+msgid "Task per evento"
+msgstr "Tâches par compétition"
+
+#: src/components/legacy/navbar/index.tsx
+msgid "Task per tecnica"
+msgstr "Tâches par technique"
+
 #: src/app/(training)/settings/appearance/theme-selector.tsx
 msgid "Tema"
 msgstr "Thème"
@@ -1783,6 +1822,10 @@ msgstr "Traductions :"
 #: src/app/(training)/(home)/page.tsx
 msgid "Tutte le categorie"
 msgstr "Toutes les catégories"
+
+#: src/components/legacy/navbar/index.tsx
+msgid "Tutti i task"
+msgstr "Toutes les tâches"
 
 #: src/app/algobadge/bulk/table.tsx
 msgid "Username"
